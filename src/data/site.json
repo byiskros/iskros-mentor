@@ -1,0 +1,202 @@
+{
+  "name": "Илья Сидоренко",
+  "cta": "Бесплатный разбор",
+  "nav": [
+    {
+      "label": "Проекты",
+      "href": "https://iskros.com/"
+    },
+    {
+      "label": "Менторство",
+      "href": "https://iskros.com/mentor",
+      "current": true
+    },
+    {
+      "label": "PRO",
+      "href": "https://iskros.com/pro"
+    }
+  ],
+  "hero": {
+    "tag": "Менторство для дизайнеров",
+    "title": "Помогаю дизайнерам получить оффер в продукт",
+    "highlight": "оффер в продукт",
+    "text": "Усилим ваши проекты или создадим с нуля. Закроем недостающие навыки. Соберем портфолио и резюме, подготовимся к собеседованию, вайтборду и тестовому.",
+    "video": "Как устроено менторство",
+    "photo": "Фото Ильи",
+    "logos": "Студенты работают в",
+    "stats": [
+      {
+        "title": "от 120к до 420к ₽",
+        "text": "офферы студентов",
+        "icon": "growth"
+      },
+      {
+        "title": "50+ студентов",
+        "text": "получили оффер в продукт",
+        "icon": "user"
+      },
+      {
+        "title": "₽, $ и €",
+        "text": "офферы в России и за рубежом",
+        "icon": "globe"
+      }
+    ],
+    "photoSrc": "images/ilya-color.jpg",
+    "role": "Продуктовый дизайнер",
+    "badgeLine": "13+ лет опыта · Автор двух книг"
+  },
+  "telegram": {
+    "offers": "Все офферы в Telegram‑канале →",
+    "reviews": "Все отзывы в Telegram →"
+  },
+  "feedback": {
+    "title": "Так выглядит моя обратная связь",
+    "text": "Записываю видеоразборы, оставляю комментарии в Figma и отвечаю в Telegram. Подробно и без долгого ожидания",
+    "formats": [
+      "Видеоразборы",
+      "Комментарии в Figma",
+      "Ответы в Telegram каждый будний день"
+    ]
+  },
+  "about": {
+    "title": "Илья Сидоренко – продуктовый дизайнер и ментор",
+    "text": "13 лет в продуктовом дизайне. Учу тому, что сам делаю в работе каждый день.",
+    "facts": [
+      {
+        "title": "Продуктовый дизайнер",
+        "text": "Создал два крупных проекта с нуля. Проектировал сервисы в логистике, финтехе, авиа, ритейле и др",
+        "icon": "layers"
+      },
+      {
+        "title": "Автор двух книг",
+        "text": "«Дизайнер интерфейсов» и «Дизайнер будущего»",
+        "icon": "book",
+        "books": [
+          {
+            "title": "Дизайнер будущего",
+            "image": "images/book-future.jpg"
+          },
+          {
+            "title": "Дизайнер интерфейсов",
+            "image": "images/book-interfaces.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Акселератор в Нью‑Йорке",
+        "text": "Прошел стартап‑акселератор Starta Ventures с одним из продуктов",
+        "icon": "rocket"
+      },
+      {
+        "title": "Спикер и автор",
+        "text": "<b>Выступал на мероприятиях</b>, в том числе на <b>Dribbble Meetup</b>. Был одним из <b>лучших авторов мира в дизайне</b> на Medium",
+        "icon": "mic"
+      }
+    ],
+    "projects": [
+      "Логистика – название",
+      "Финтех – название",
+      "Авиа – название",
+      "Ритейл – название"
+    ],
+    "highlights": [
+      {
+        "big": "13+",
+        "text": "лет в <b>продуктовом дизайне</b>, <b>два крупных проекта</b> с нуля"
+      },
+      {
+        "ill": "liberty",
+        "text": "Прошел стартап‑акселератор <b>Starta Ventures</b> в Нью‑Йорке"
+      }
+    ]
+  },
+  "footer": {
+    "copy": "© 2026 Илья Сидоренко",
+    "links": [
+      {
+        "label": "Политика обработки персональных данных",
+        "href": "#privacy"
+      },
+      {
+        "label": "Оферта",
+        "href": "#offer"
+      },
+      {
+        "label": "Юридическая информация",
+        "href": "#legal"
+      }
+    ]
+  },
+  "logos": [
+    {
+      "name": "Ozon",
+      "file": "ozon.svg",
+      "ratio": 4.55,
+      "h": 21
+    },
+    {
+      "name": "Альфа‑Банк",
+      "file": "alfa-bank.png",
+      "ratio": 0.65,
+      "h": 40
+    },
+    {
+      "name": "X5",
+      "file": "x5.png",
+      "ratio": 1.49,
+      "h": 32
+    },
+    {
+      "name": "Т‑Банк",
+      "file": "t-bank.png",
+      "ratio": 1,
+      "h": 37
+    },
+    {
+      "name": "VK",
+      "file": "vk.svg",
+      "ratio": 1,
+      "h": 34
+    },
+    {
+      "name": "Точка",
+      "file": "tochka.svg",
+      "ratio": 2.15,
+      "h": 32
+    },
+    {
+      "name": "Сима‑ленд",
+      "file": "sima-land.svg",
+      "ratio": 2.59,
+      "h": 27
+    }
+  ],
+  "login": {
+    "label": "Личный кабинет",
+    "href": "#login"
+  },
+  "socials": [
+    {
+      "name": "Telegram",
+      "icon": "telegram",
+      "href": "https://t.me/byiskros"
+    },
+    {
+      "name": "YouTube",
+      "icon": "youtube",
+      "href": "https://www.youtube.com/@iskros"
+    }
+  ],
+  "offersLink": "https://t.me/byiskros/1581",
+  "videos": {
+    "intro": {
+      "embed": "https://kinescope.io/embed/vE64uN7xfCizzLNPW6thPq",
+      "page": "https://kinescope.io/vE64uN7xfCizzLNPW6thPq"
+    },
+    "feedback": {
+      "embed": "https://kinescope.io/embed/kyr5qBRYR4LcLEc7s6ACi7",
+      "page": "https://kinescope.io/kyr5qBRYR4LcLEc7s6ACi7",
+      "poster": "images/feedback-poster.jpg"
+    }
+  }
+}

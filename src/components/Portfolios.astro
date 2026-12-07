@@ -1,0 +1,21 @@
+---
+// Блок «Примеры итоговых портфолио»: видеообзоры портфолио студентов (Kinescope), открываются в окне поверх страницы
+import portfolios from '../data/portfolios.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="portfolios" class="sec">
+  <span class="tag">Портфолио</span>
+  <h2 class="h2 h2--lead">Примеры итоговых портфолио</h2>
+  <p class="lead">Что получается к концу менторства – видеообзоры портфолио студентов</p>
+  <div class="pfs">
+    {portfolios.map((p) => (
+      <a class="pf" href={p.page} data-video={p.embed} target="_blank" rel="noopener" aria-label={`Смотреть портфолио: ${p.name}`}>
+        <span class="pf__poster">
+          <img src={`${base}${p.poster}`} alt="" width="720" height="377" loading="lazy" decoding="async" />
+          <span class="video__play pf__play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg></span>
+        </span>
+        <span class="pf__name">Портфолио – {p.name}</span>
+      </a>
+    ))}
+  </div>
+</section>

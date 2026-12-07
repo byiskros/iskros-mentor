@@ -1,0 +1,23 @@
+---
+// Общая логика каруселей: стрелки, клавиатура, состояние кнопок. Работает для любого [data-carousel]
+---
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.ccar')!;
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.ccar__btn')];
+    const step = () => (track.firstElementChild?.getBoundingClientRect().width ?? 300) + 12;
+    const update = () => {
+      if (!btns.length) return;
+      btns[0].disabled = track.scrollLeft < 4;
+      btns[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    btns.forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: step() * Number(b.dataset.dir), behavior: reduce ? 'auto' : 'smooth' })));
+    track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step() }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    update();
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+// Набор линейных иконок 24×24. Добавить новую — вписать path в icons.
+interface Props { name: string; size?: number }
+const { name, size = 20 } = Astro.props;
+const icons: Record<string, string> = {
+  book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5v-13Z"/>',
+  rocket: '<path d="M12 15c-1.5-1-3-2.5-4-4 1.5-4.5 5-7.5 11-8-.5 6-3.5 9.5-7 12Z"/><path d="M8 11 4.5 12 6 8.5l4-.5"/><path d="m12 15-1 3.5L14.5 17l.5-4"/><circle cx="14.5" cy="9" r="1.3"/>',
+  pen: '<path d="M12 21 6.5 12 9 4h6l2.5 8L12 21Z"/><path d="M12 21v-7.5"/><circle cx="12" cy="11.5" r="1.6"/><path d="M9 4h6"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/>',
+  zap: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z"/>',
+  inbox: '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6l2.5-8Z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/>',
+  chat: '<path d="M4 5h16v11H10l-6 4V5Z"/>',
+  growth: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  lock: '<path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke-width="2.2"/><path fill-rule="evenodd" d="M5 10.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8.5a1 1 0 0 1 1-1Zm6 3.7v3.3h2v-3.3h-2Z" fill="currentColor" stroke="none"/>',
+  telegram: '<path d="M22 3 2.2 10.9c-.6.2-.6 1.1 0 1.3l4.9 1.8L19 6.4l-9.1 9.1v4.9c0 .6.7.9 1.1.4l2.8-2.9 4.6 3.4c.5.3 1.1.1 1.2-.5L22.6 3.6c.1-.4-.3-.8-.6-.6Z" fill="currentColor" stroke="none"/>',
+  youtube: '<path fill-rule="evenodd" d="M6 4.8h12a4 4 0 0 1 4 4v6.4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8.8a4 4 0 0 1 4-4Zm4 4.4v5.6l4.9-2.8L10 9.2Z" fill="currentColor" stroke="none"/>',
+};
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[name] ?? ''} />

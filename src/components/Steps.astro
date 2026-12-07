@@ -1,0 +1,22 @@
+---
+// Блок «Как устроена работа»: шаги с номером в квадрате и линией к следующему шагу
+import steps from '../data/steps.json';
+---
+<section id="plan" class="sec">
+  <span class="tag">Как устроена работа</span>
+  <h2 class="h2">Анализ ситуации и персональный план</h2>
+  <ol class="steps">
+    {steps.map((s, i) => (
+      <li class="step">
+        <span class="step__num">{String(i + 1).padStart(2, '0')}</span>
+        <span class="step__label">{s.label}</span>
+        <h3 class="step__title">{s.title}</h3>
+        <p class="step__text">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+  <div class="steps__cta">
+    <a href="#form" class="hbtn">Начать с бесплатного разбора</a>
+    <span class="steps__note">Изучу вашу ситуацию и цель, предложу план –<br />и вы поймете, нужно ли вам менторство</span>
+  </div>
+</section>

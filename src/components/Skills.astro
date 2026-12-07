@@ -1,0 +1,37 @@
+---
+// Блок «Навыки»: чипы с номером + полоса логотипов инструментов + карточка PRO
+import skills from '../data/skills.json';
+import tools from '../data/tools.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="skills" class="sec">
+  <span class="tag">Навыки</span>
+  <h2 class="h2 h2--lead">Навыки, которые освоим в процессе</h2>
+  <p class="lead">Закрываем пробелы на практике – на ваших проектах, а не на абстрактных задачах</p>
+  <div class="skl">
+  <div class="skl__left">
+  <ol class="skills">
+    {skills.map((s, i) => (
+      <li class="skill" title={s.text}>
+        <span class="skill__num">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="skill__title">{s.title}</h3>
+      </li>
+    ))}
+  </ol>
+  <p class="tools__title">{tools.title}</p>
+  <div class="tools" style={`--n:${tools.items.length}`}>
+    {tools.items.map((t) => (
+      <div class="tool-cell" title={t.name}>
+        <span class="tool-mark" role="img" aria-label={t.name} style={`--src:url(${base}tools/${t.file});height:${t.h}px;aspect-ratio:${t.ratio}`} />
+      </div>
+    ))}
+  </div>
+  </div>
+  <div class="pro">
+    <div class="pro__main">
+      <div class="pro__head"><span class="pro__badge">PRO</span><h3 class="pro__title">База знаний</h3></div><p class="pro__sub">Бонус к менторству</p>
+    </div>
+    <ul class="pro__list"><li><span class="pro__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Теория по всем навыкам</b></span></li><li><span class="pro__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Шаблоны</b></span></li><li><span class="pro__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Разборы</b></span></li><li><span class="pro__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Доступ навсегда</b></span></li></ul>
+  </div>
+  </div>
+</section>

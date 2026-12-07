@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Mortgage",
+    "image": "projects/mortgage.jpg",
+    "text": "Ипотечная B2B‑платформа для рынка США"
+  },
+  {
+    "name": "Swale",
+    "image": "projects/swale.jpg",
+    "text": "Защищенный кошелек для личной информации и карт"
+  },
+  {
+    "name": "Tranzet",
+    "image": "projects/tranzet.jpg",
+    "text": "Сервис грузоперевозок и TMS-система"
+  },
+  {
+    "name": "MyHealthPortal",
+    "image": "projects/myhealth.jpg",
+    "text": "Личный кабинет медицинского сервиса из Швейцарии"
+  },
+  {
+    "name": "Kickidler",
+    "image": "projects/kickidler.jpg",
+    "text": "Сервис отслеживания продуктивности компании"
+  },
+  {
+    "name": "AeroBox",
+    "image": "projects/aerobox.jpg",
+    "text": "Сервис автоматизации работы аэропортов"
+  },
+  {
+    "name": "BINO CX",
+    "image": "projects/bino.jpg",
+    "text": "Контроль качества с помощью тайных покупателей"
+  }
+]

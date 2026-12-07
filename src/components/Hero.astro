@@ -1,0 +1,98 @@
+---
+// Первый экран: темная полоса на всю ширину, шапка внутри, справа — фото.
+import site from '../data/site.json';
+import Header from './Header.astro';
+import Icon from './Icon.astro';
+const { hero, cta } = site;
+const [before, after] = hero.title.split(hero.highlight);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // путь к public/ с учетом /mentor
+---
+<section class="hero">
+  <div class="hero__bar"><div class="hero__in"><Header /></div></div>
+  <div class="hero__in">
+    <div class="hero__grid">
+      <div class="hero__head">
+        <span class="hero__tag">{hero.tag}</span>
+        <h1 class="hero__h1">{before}<em>{hero.highlight}</em>{after}</h1>
+      </div>
+      <div class="hero__main">
+        <p class="hero__text">{hero.text}</p>
+        <div class="hero__actions">
+          <a href="#form" class="hbtn">{cta}</a>
+          <a href={site.videos.intro.page} class="hbtn hbtn--light" data-video={site.videos.intro.embed} target="_blank" rel="noopener"><span aria-hidden="true">▶</span> {hero.video}</a>
+        </div>
+      </div>
+
+      <!-- 3D-бейдж: наклоняется за курсором, по нему бежит блик (скрипт внизу) -->
+      <div class="hero__side">
+        <div class="bw" data-badge>
+          <div class="bdg">
+            <div class="bdg__photo">
+              <img src={`${base}${hero.photoSrc}`} alt={hero.photo} width="1000" height="1000" />
+            </div>
+            <div class="bdg__info">
+              <div class="bdg__row">
+                <b>{site.name}</b>
+                <div class="bdg__soc">
+                  {site.socials.map((s) => (
+                    <a href={s.href} class="hicon" aria-label={s.name} title={s.name} target="_blank" rel="noopener"><Icon name={s.icon} /></a>
+                  ))}
+                </div>
+              </div>
+              <span>{hero.role}</span>
+              <span class="bdg__exp">{hero.badgeLine}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="hero__stats">
+      {hero.stats.map((s) => <li><b>{s.title}</b> {s.text}</li>)}
+    </ul>
+  </div>
+  <div class="hero__strip">
+    <div class="hero__logos" style={`--n:${site.logos.length}`}>
+      {site.logos.map((l) => (
+        <div class="logo-cell">
+          <span class="logo-mark" role="img" aria-label={l.name}
+            style={`--src:url(${base}logos/${l.file});height:${l.h}px;aspect-ratio:${l.ratio}`} />
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label={hero.video}>
+    <button type="button" class="lightbox__close" aria-label="Закрыть">✕</button>
+    <div class="video vmodal__video"><iframe title={hero.video} allow="autoplay; fullscreen; picture-in-picture; encrypted-media;" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<script>
+  // Видео «Как устроено менторство» в модальном окне; без JS ссылка откроет Kinescope в новой вкладке
+  const modal = document.getElementById('vmodal')!;
+  const frame = modal.querySelector('iframe')!;
+  let opener: HTMLElement | null = null;
+  const close = () => { modal.hidden = true; frame.src = ''; opener?.focus(); };
+  document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); opener = a;
+    frame.src = a.dataset.video + '?autoplay=1';
+    modal.hidden = false; modal.querySelector<HTMLButtonElement>('.lightbox__close')!.focus();
+  }));
+  modal.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.vmodal__video')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+
+  // 3D-бейдж: наклон за курсором и блик
+  const bw = document.querySelector<HTMLElement>('[data-badge]');
+  if (bw && !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover: hover)').matches) {
+    bw.addEventListener('mousemove', (e) => {
+      const r = bw.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      bw.classList.add('is-move');
+      bw.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 12}deg)`;
+      bw.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+      bw.style.setProperty('--my', `${(y + 0.5) * 100}%`);
+    });
+    bw.addEventListener('mouseleave', () => { bw.classList.remove('is-move'); bw.style.transform = ''; });
+  }
+</script>
+

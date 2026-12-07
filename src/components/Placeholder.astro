@@ -1,0 +1,8 @@
+---
+// Заглушка под картинку. Если передан src — показывает изображение.
+interface Props { label: string; src?: string; height?: number; class?: string }
+const { label, src, height, class: cls } = Astro.props;
+---
+{src
+  ? <img class:list={['ph-img', cls]} src={src} alt={label} style={height ? `height:${height}px` : undefined} />
+  : <div class:list={['ph', cls]} style={height ? `height:${height}px` : undefined}>{label}</div>}

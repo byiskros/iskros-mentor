@@ -1,0 +1,26 @@
+---
+// Блок «С чем я помогаю»: карточки с иконкой, заголовком и текстом + строка «Другой запрос?»
+import situations from '../data/situations.json';
+import Icon from './Icon.astro';
+---
+<section id="situations" class="sec">
+  <span class="tag">Ситуация</span>
+  <h2 class="h2">С чем я помогаю</h2>
+  <div class="scards">
+    {situations.map((s) => (
+      <div class="scard">
+        <span class="scard__icon"><Icon name={s.icon} /></span>
+        <h3 class="scard__title">{s.title}</h3>
+        <p class="scard__text">{s.text}</p>
+      </div>
+    ))}
+  </div>
+  <div class="srow">
+    <span class="scard__icon"><Icon name="chat" /></span>
+    <div class="srow__body">
+      <h3 class="scard__title">Другой запрос?</h3>
+      <p class="scard__text">Расскажите о своей ситуации – разберем ее и соберем персональную программу под вашу цель</p>
+    </div>
+    <a href="#form" class="sbtn">Обсудить на разборе →</a>
+  </div>
+</section>

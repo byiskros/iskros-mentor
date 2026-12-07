@@ -1,0 +1,11 @@
+---
+// Обёртка секции: номер, тег, заголовок, подзаголовок.
+interface Props { id?: string; num: string; tag: string; title?: string; lead?: string }
+const { id, num, tag, title, lead } = Astro.props;
+---
+<section id={id} class="sec">
+  <span class="tag">{num} · {tag}</span>
+  {title && <h2 class="h2">{title}</h2>}
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</section>

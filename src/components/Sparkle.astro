@@ -1,0 +1,41 @@
+---
+// Космическая пыль: при наведении на белые кнопки от краев разлетаются мелкие звезды и гаснут.
+// Работает для всех .hbtn (кроме контурной видео-кнопки) и любых элементов с data-sparkle.
+---
+<script>
+  const SEL = '.hbtn:not(.hbtn--light), [data-sparkle]';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover)').matches;
+  if (!still && fine) {
+    document.addEventListener('mouseover', (e) => {
+      const btn = (e.target as Element).closest?.(SEL) as HTMLElement | null;
+      if (!btn || btn.contains(e.relatedTarget as Node)) return;
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (let i = 0; i < 48; i++) {
+        // точка старта на контуре кнопки
+        const side = Math.random() * (r.width * 2 + r.height * 2);
+        let x: number, y: number;
+        if (side < r.width) { x = r.left + side; y = r.top; }
+        else if (side < r.width * 2) { x = r.left + side - r.width; y = r.bottom; }
+        else if (side < r.width * 2 + r.height) { x = r.left; y = r.top + side - r.width * 2; }
+        else { x = r.right; y = r.top + side - r.width * 2 - r.height; }
+        const a = Math.atan2(y - cy, (x - cx) * (r.height / r.width)) + (Math.random() - 0.5) * 0.6;
+        const dist = 18 + Math.random() * 44;
+        const s = 1 + Math.random() * 1.1;
+        const blue = Math.random() < 0.3;
+        const p = document.createElement('span');
+        p.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;border-radius:50%;pointer-events:none;z-index:1000;background:${blue ? '#a8bcff' : '#faf9f5'};box-shadow:0 0 ${s * 3}px ${blue ? '#5b8cff' : 'rgba(250,249,245,.8)'}`;
+        document.body.appendChild(p);
+        p.animate(
+          [
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            { opacity: 0.9, offset: 0.35 },
+            { transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist}px) scale(.5)`, opacity: 0 },
+          ],
+          { duration: 1300 + Math.random() * 900, easing: 'cubic-bezier(.22,.7,.35,1)', delay: Math.random() * 220 }
+        ).onfinish = () => p.remove();
+      }
+    });
+  }
+</script>

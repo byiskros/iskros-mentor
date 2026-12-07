@@ -1,0 +1,11 @@
+---
+// Универсальная карточка: заголовок + текст. Используется в задачах, шагах, навыках, фактах.
+interface Props { title: string; text?: string; variant?: 'default' | 'outline' | 'dark' }
+const { title, text, variant = 'default' } = Astro.props;
+---
+<div class:list={['card', `card--${variant}`]}>
+  <slot name="media" />
+  <span class="card__title">{title}</span>
+  {text && <span class="card__text">{text}</span>}
+  <slot />
+</div>

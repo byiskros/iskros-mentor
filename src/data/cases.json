@@ -1,0 +1,118 @@
+[
+  {
+    "title": "Оффер на 360 000 ₽",
+    "image": "cases/offer-360k.jpg",
+    "w": 760,
+    "h": 903,
+    "focus": "end",
+    "author": ""
+  },
+  {
+    "title": "Джун в Нидерландах – 4 200 €",
+    "image": "cases/netherlands-4200.jpg",
+    "w": 760,
+    "h": 542,
+    "focus": "center",
+    "author": ""
+  },
+  {
+    "title": "Оффер в европейскую компанию",
+    "image": "cases/europe.jpg",
+    "w": 760,
+    "h": 488,
+    "author": ""
+  },
+  {
+    "title": "Оффер в X5",
+    "image": "cases/x5.jpg",
+    "w": 760,
+    "h": 446,
+    "author": ""
+  },
+  {
+    "title": "Оффер в банк на 250 000 ₽",
+    "image": "cases/bank-250k.jpg",
+    "w": 760,
+    "h": 867,
+    "author": ""
+  },
+  {
+    "title": "Международный продукт – 235 000 ₽",
+    "image": "cases/intl-235k.jpg",
+    "w": 760,
+    "h": 763,
+    "author": ""
+  },
+  {
+    "title": "Middle‑дизайнер – 150 000 ₽",
+    "image": "cases/middle-150k.jpg",
+    "w": 760,
+    "h": 1115,
+    "focus": "center",
+    "author": ""
+  },
+  {
+    "title": "Оффер на удаленке",
+    "image": "cases/remote-offer.jpg",
+    "w": 760,
+    "h": 483,
+    "author": ""
+  },
+  {
+    "title": "Junior в Точку – 160 000 ₽",
+    "image": "cases/tochka-160k.jpg",
+    "w": 760,
+    "h": 413,
+    "author": ""
+  },
+  {
+    "title": "Альфа-Банк",
+    "image": "cases/alfa.jpg",
+    "w": 760,
+    "h": 224,
+    "author": ""
+  },
+  {
+    "title": "Оклад 200 000 ₽ на удаленке",
+    "image": "cases/remote-200k.jpg",
+    "w": 760,
+    "h": 374,
+    "author": ""
+  },
+  {
+    "title": "Два оффера",
+    "image": "cases/two-offers.jpg",
+    "w": 760,
+    "h": 615,
+    "focus": "start",
+    "author": ""
+  },
+  {
+    "title": "Приглашение в Ozon Банк",
+    "image": "cases/ozon-bank.jpg",
+    "w": 760,
+    "h": 539,
+    "author": ""
+  },
+  {
+    "title": "Клиенты из Нью-Йорка",
+    "image": "cases/ny-clients.jpg",
+    "w": 760,
+    "h": 656,
+    "author": ""
+  },
+  {
+    "title": "Заказчик по портфолио",
+    "image": "cases/client.jpg",
+    "w": 760,
+    "h": 378,
+    "author": ""
+  },
+  {
+    "title": "Взяли на работу",
+    "image": "cases/hired.jpg",
+    "w": 760,
+    "h": 279,
+    "author": ""
+  }
+]

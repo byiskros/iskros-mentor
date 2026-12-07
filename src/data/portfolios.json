@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Сергей",
+    "poster": "portfolio/sergey.jpg",
+    "embed": "https://kinescope.io/embed/vTHJJgAqxWs73c6XHLKAi6",
+    "page": "https://kinescope.io/vTHJJgAqxWs73c6XHLKAi6"
+  },
+  {
+    "name": "Азамат",
+    "poster": "portfolio/azamat.jpg",
+    "embed": "https://kinescope.io/embed/g6eWx9ZvYEgdM9LkWv47yn",
+    "page": "https://kinescope.io/g6eWx9ZvYEgdM9LkWv47yn"
+  },
+  {
+    "name": "Полина",
+    "poster": "portfolio/polina.jpg",
+    "embed": "https://kinescope.io/embed/kfKAAXfkhQg7B8oXxap2Sk",
+    "page": "https://kinescope.io/kfKAAXfkhQg7B8oXxap2Sk"
+  },
+  {
+    "name": "Артем",
+    "poster": "portfolio/artem.jpg",
+    "embed": "https://kinescope.io/embed/5oLc6E16YX28ttUeUfT1M8",
+    "page": "https://kinescope.io/5oLc6E16YX28ttUeUfT1M8"
+  },
+  {
+    "name": "Ирина",
+    "poster": "portfolio/irina.jpg",
+    "embed": "https://kinescope.io/embed/bTc8QkdsMgBoDvtfuLJbcS",
+    "page": "https://kinescope.io/bTc8QkdsMgBoDvtfuLJbcS"
+  }
+]

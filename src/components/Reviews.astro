@@ -1,0 +1,29 @@
+---
+// Блок «Что говорят студенты»: видеоотзывы (Kinescope) в карусели. Плеер со своей обложкой грузится лениво
+import reviews from '../data/reviews.json';
+import CarouselScript from './CarouselScript.astro';
+---
+<section id="reviews" class="sec" data-carousel>
+  <div class="ccar__head">
+    <div>
+      <span class="tag">Отзывы</span>
+      <h2 class="h2">Что говорят студенты</h2>
+    </div>
+    <div class="ccar__arrows">
+      <button type="button" class="ccar__btn" data-dir="-1" aria-label="Назад"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
+      <button type="button" class="ccar__btn" data-dir="1" aria-label="Вперед"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="ccar" tabindex="0" aria-label="Видеоотзывы студентов">
+    {reviews.map((r) => (
+      <figure class="rcard">
+        <div class="rcard__video">
+          <iframe src={`${r.embed}?preload=0`} title={`Видеоотзыв: ${r.name}`} loading="lazy"
+            allow="autoplay; fullscreen; picture-in-picture; encrypted-media;" allowfullscreen></iframe>
+        </div>
+        <figcaption><span class="rcard__name">{r.name}</span>{r.nick && <span class="rcard__nick">{r.nick}</span>}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<CarouselScript />

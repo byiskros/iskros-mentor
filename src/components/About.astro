@@ -1,0 +1,49 @@
+---
+// Блок «Обо мне»: фото, факты и бегущая лента проектов (пауза при наведении)
+import site from '../data/site.json';
+import projects from '../data/projects.json';
+const { about } = site;
+const books = about.facts.find((f) => f.books)!;
+const speaker = about.facts[3];
+// Иллюстрация: Статуя Свободы (линейная иконка в стиле сайта)
+const LIBERTY = `<svg class="bcard__ill" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-2.2 2.4-2.6 4.6-2 6.6h4c.6-2 .2-4.2-2-6.6z"/><path d="M12 7.6c-.7.8-.9 1.6-.7 2.5"/><rect x="9.2" y="10.1" width="5.6" height="2.2" rx="1"/><path d="M10.8 12.3v4.4M13.2 12.3v4.4"/><rect x="10" y="16.2" width="4.2" height="2.2" rx=".8"/><path d="M10.8 18.4v8.4c-1.4 1-2 2.2-1.6 3.4.4 1 .9 1.6.6 2.8-.3 1.4.6 3 1.2 4.5l1.5 5.5h24.7v-5c0-1-.5-2-1.3-2.8"/><path d="M13.4 18.4v5.6l4.4 6.6"/><path d="M21.6 21.6c0-2.8 1.6-4.6 3.6-4.6s3.6 1.8 3.6 4.6"/><path d="M22.2 21.8v3.6c0 1.9 1.3 3 3 3s3-1.1 3-3v-3.6c-1-.8-2-1.2-3-1.2s-2 .4-3 1.2z"/><path d="M24.3 16.9 25.2 11l.9 5.9M22 18l-3.2-3.8 4.6 2.6M28.4 18l3.2-3.8-4.6 2.6M28.8 20.6l4.4-.2-4.2 1.8"/><path d="M23.6 28.2v2l2 1.8 2.6-.8c2.6.2 5.4.4 6.4 2.6"/><path d="M29 32.6 18 43M30.6 35.4l-3.4 5.6M34.2 37.6l-.8 3.4M15.4 33.6l-1 3"/></svg>`;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const loop = [...projects, ...projects]; // дубль для бесшовной анимации
+---
+<section id="about" class="sec">
+  <div class="about2">
+    <div class="about2__photo"><img src={`${base}images/ilya-color.jpg`} alt={site.name} width="1000" height="1000" loading="lazy" decoding="async" /></div>
+    <div class="about2__main">
+      <span class="tag">Обо мне</span>
+      <h2 class="h2 h2--lead">{about.title}</h2>
+      <p class="lead">{about.text}</p>
+      <div class="bento">
+        <div class="bcard bcard--books">
+          <span class="bcard__k">{books.title}</span>
+          <span class="bento__covers">
+            {books.books.map((b) => <img src={`${base}${b.image}`} alt={`Обложка книги «${b.title}»`} width="200" height="262" loading="lazy" />)}
+          </span>
+        </div>
+        {about.highlights.map((h) => (
+          <div class="bcard">
+            {h.ill ? <Fragment set:html={LIBERTY} /> : <span class="bcard__big">{h.big}</span>}
+            <span class="bcard__t" set:html={h.text} />
+          </div>
+        ))}
+        <div class="bcard bcard--wide"><span class="bcard__t" set:html={speaker.text} /></div>
+      </div>
+    </div>
+  </div>
+  <h3 class="projects__title">Проекты, над которыми я работал</h3>
+  <div class="marquee" aria-label="Проекты">
+    <ul class="marquee__track">
+      {loop.map((p, i) => (
+        <li class="proj" aria-hidden={i >= projects.length ? 'true' : undefined}>
+          <span class="proj__img"><img src={`${base}${p.image}`} alt={i < projects.length ? `Макет: ${p.name}` : ''} loading="lazy" decoding="async" /></span>
+          <b class="proj__name">{p.name}</b>
+          <span class="proj__text">{p.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
