@@ -1,0 +1,23 @@
+---
+// Главная (минималистичная): слева короткий рассказ со ссылками, по центру линия с венком, справа фото
+import home from '../data/home.json';
+import Header from './Header.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const paras = home.intro.map((p) => p.replaceAll('{base}', base));
+---
+<section class="hero hmin">
+  <div class="hero__bar"><div class="hero__in"><Header /></div></div>
+  <div class="hero__in">
+    <div class="hmin__grid">
+      <div class="hmin__text">
+        <h1 class="visually-hidden">Илья Сидоренко – продуктовый дизайнер, автор двух книг и ментор</h1>
+        {paras.map((p) => <p set:html={p} />)}
+      </div>
+      <div class="hmin__divider" aria-hidden="true"><svg class="hmin__orn" width="40" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(10.16,19.77) rotate(250.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(10.16,19.77) rotate(314.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(6.35,17.49) rotate(284.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(6.35,17.49) rotate(348.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(4.47,13.46) rotate(318.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(4.47,13.46) rotate(382.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(5.17,9.07) rotate(352.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(5.17,9.07) rotate(416.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(6.91,6.75) rotate(404.0) scale(0.90)"/></g><g transform="translate(24,0) scale(-1,1)"><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(10.16,19.77) rotate(250.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(10.16,19.77) rotate(314.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(6.35,17.49) rotate(284.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(6.35,17.49) rotate(348.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(4.47,13.46) rotate(318.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(4.47,13.46) rotate(382.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(5.17,9.07) rotate(352.0) scale(1.00)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(5.17,9.07) rotate(416.0) scale(0.92)"/><path d="M0,0 C1.2,-1.2 1.35,-3.5 0,-5.20 C-1.35,-3.5 -1.2,-1.2 0,0Z" transform="translate(6.91,6.75) rotate(404.0) scale(0.90)"/></g></svg></div>
+      <figure class="hmin__photo">
+        <img src={`${base}${home.photoBW}`} alt={home.caption.name} width="1000" height="1000" />
+        <figcaption><b>{home.caption.name}</b><span>{home.caption.role}</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

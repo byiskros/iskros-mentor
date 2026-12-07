@@ -101,5 +101,15 @@
       "paper": "https://ozon.ru/t/9wByCkK",
       "ebook": "https://www.litres.ru/book/ilya-sidorenko/dizayner-interfeysov-principy-raboty-i-postroenie-karery-42709954/"
     }
-  ]
+  ],
+  "intro": [
+    "Я продуктовый дизайнер с 13‑летним опытом. Проектировал <b>B2B‑сервисы</b> и приложения – от ипотечной платформы <b>Mortgage</b> для рынка США до медицинского кабинета <b>MyHealthPortal</b> из Швейцарии, <b>Kickidler</b> и <b>Tranzet</b>.",
+    "Помогаю дизайнерам получить оффер в продукт на <a href=\"{base}mentor/\">менторстве</a> – 50+ студентов уже получили офферы в России и за рубежом.",
+    "Написал две книги – <a href=\"https://ozon.ru/t/l7ILnZo\" target=\"_blank\" rel=\"noopener\">«Дизайнер будущего»</a> и <a href=\"https://ozon.ru/t/9wByCkK\" target=\"_blank\" rel=\"noopener\">«Дизайнер интерфейсов»</a>, собрал <a href=\"https://iskros.com/pro\" target=\"_blank\" rel=\"noopener\">базу знаний PRO</a> и пишу о дизайне в <a href=\"https://t.me/byiskros\" target=\"_blank\" rel=\"noopener\">Telegram</a>."
+  ],
+  "photoBW": "images/ilya.jpg",
+  "caption": {
+    "name": "Илья Сидоренко",
+    "role": "Продуктовый дизайнер"
+  }
 }
