@@ -237,5 +237,12 @@
       "page": "https://kinescope.io/kyr5qBRYR4LcLEc7s6ACi7",
       "poster": "images/feedback-poster.jpg"
     }
+  },
+  "lead": {
+    "endpoint": "",
+    "title": "Бесплатный разбор",
+    "text": "Оставьте контакт – напишу в течение дня и договоримся о времени созвона",
+    "fallback": "https://t.me/iskros",
+    "privacy": "https://iskros.com/privacy-policy"
   }
 }
