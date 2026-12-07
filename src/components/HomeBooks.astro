@@ -1,0 +1,24 @@
+---
+// Главная: две книги – обложка, название, подзаголовок, ссылки на бумажную и электронную версии
+import home from '../data/home.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="books" class="sec">
+  <span class="tag">{home.booksTag}</span>
+  <h2 class="h2">{home.booksTitle}</h2>
+  <div class="hbooks">
+    {home.books.map((b) => (
+      <article class="hbook">
+        <img class="hbook__cover" src={`${base}${b.cover}`} alt={`Обложка книги «${b.title}»`} loading="lazy" decoding="async" />
+        <div class="hbook__body">
+          <h3 class="hbook__title">{b.title}</h3>
+          <p class="hbook__text">{b.text}</p>
+          <div class="hbook__btns">
+            <a href={b.paper} class="hbtn" target="_blank" rel="noopener">Бумажная</a>
+            <a href={b.ebook} class="hbtn hbtn--light" target="_blank" rel="noopener">Электронная</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

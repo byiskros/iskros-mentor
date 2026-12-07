@@ -34,7 +34,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // путь к publi
               <div class="bdg__row">
                 <b>{site.name}</b>
                 <div class="bdg__soc">
-                  {site.socials.map((s) => (
+                  {site.socials.filter((s) => s.icon !== 'linkedin').map((s) => (
                     <a href={s.href} class="hicon" aria-label={s.name} title={s.name} target="_blank" rel="noopener"><Icon name={s.icon} /></a>
                   ))}
                 </div>

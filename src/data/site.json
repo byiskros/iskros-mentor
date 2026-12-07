@@ -4,12 +4,11 @@
   "nav": [
     {
       "label": "Проекты",
-      "href": "https://iskros.com/"
+      "path": ""
     },
     {
       "label": "Менторство",
-      "href": "https://iskros.com/mentor",
-      "current": true
+      "path": "mentor/"
     },
     {
       "label": "PRO",
@@ -111,19 +110,54 @@
     ]
   },
   "footer": {
-    "copy": "© 2026 Илья Сидоренко",
-    "links": [
+    "copy": "© Илья Сидоренко, 2026",
+    "cols": [
       {
-        "label": "Политика обработки персональных данных",
-        "href": "#privacy"
+        "title": "Обучение",
+        "links": [
+          {
+            "label": "Менторство",
+            "path": "mentor/"
+          },
+          {
+            "label": "База знаний PRO",
+            "href": "https://iskros.com/pro"
+          },
+          {
+            "label": "Книга",
+            "href": "https://iskros.com/future"
+          }
+        ]
       },
       {
-        "label": "Оферта",
-        "href": "#offer"
+        "title": "Связаться",
+        "links": [
+          {
+            "label": "Написать в Telegram",
+            "href": "https://t.me/iskros"
+          },
+          {
+            "label": "iskros.com@gmail.com",
+            "href": "mailto:iskros.com@gmail.com"
+          }
+        ]
       },
       {
-        "label": "Юридическая информация",
-        "href": "#legal"
+        "title": "Документы",
+        "links": [
+          {
+            "label": "Юридическая информация",
+            "href": "https://iskros.com/info"
+          },
+          {
+            "label": "Политика обработки данных",
+            "href": "https://iskros.com/privacy-policy"
+          },
+          {
+            "label": "Оферта",
+            "href": "https://iskros.com/oferta"
+          }
+        ]
       }
     ]
   },
@@ -185,6 +219,11 @@
       "name": "YouTube",
       "icon": "youtube",
       "href": "https://www.youtube.com/@iskros"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "href": "https://www.linkedin.com/in/iskros/"
     }
   ],
   "offersLink": "https://t.me/byiskros/1581",

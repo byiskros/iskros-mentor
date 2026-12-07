@@ -1,0 +1,18 @@
+---
+// Главная: первый экран – шапка, подпись, крупный заголовок (ключевые слова белые, связки серые) и фото
+import home from '../data/home.json';
+import Header from './Header.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="hero hhero">
+  <div class="hero__bar"><div class="hero__in"><Header /></div></div>
+  <div class="hero__in">
+    <div class="hhero__intro">
+      <span class="hero__tag">{home.tag}</span>
+      <h1 class="hhero__h1">{home.h1.map(([t, key]) => key ? <span>{t}</span> : <em>{t}</em>)}</h1>
+    </div>
+    <div class="hhero__photo">
+      <img src={`${base}${home.photo}`} alt="Илья Сидоренко за работой" width="1372" height="868" />
+    </div>
+  </div>
+</section>

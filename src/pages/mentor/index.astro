@@ -1,0 +1,42 @@
+---
+// Страница = список секций. Поменять порядок блоков — переставить строки.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Card from '../../components/Card.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import Cases from '../../components/Cases.astro';
+import Situations from '../../components/Situations.astro';
+import Steps from '../../components/Steps.astro';
+import Skills from '../../components/Skills.astro';
+import Feedback from '../../components/Feedback.astro';
+import Portfolios from '../../components/Portfolios.astro';
+import Reviews from '../../components/Reviews.astro';
+import About from '../../components/About.astro';
+import Pricing from '../../components/Pricing.astro';
+import Footer from '../../components/Footer.astro';
+
+import site from '../../data/site.json';
+---
+<Base title="Менторство для продуктовых дизайнеров — Илья Сидоренко" description={site.hero.text}>
+  <Hero />
+
+  <Situations />
+
+  <Cases />
+
+  <Steps />
+
+  <Skills />
+
+  <Feedback />
+
+  <Portfolios />
+
+  <Reviews />
+
+  <About />
+  <Pricing />
+
+  <Footer />
+</Base>

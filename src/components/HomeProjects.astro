@@ -1,0 +1,22 @@
+---
+// Главная: проекты – слева название, справа описание, ниже большой макет
+import home from '../data/home.json';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="projects" class="sec">
+  <span class="tag">{home.projectsTag}</span>
+  <h2 class="h2">{home.projectsTitle}</h2>
+  <div class="hprojects">
+    {home.projects.map((p, i) => (
+      <article class="hproj">
+        <div class="hproj__head">
+          <h3 class="hproj__title"><span>{p.name}</span> <em>– {p.title}</em></h3>
+          <p class="hproj__text">{p.text}</p>
+        </div>
+        <div class="hproj__media">
+          <img src={`${base}${p.image}`} alt={`Макет: ${p.name}`} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

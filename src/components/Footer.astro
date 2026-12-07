@@ -1,18 +1,24 @@
 ---
-// Подвал: копирайт, документы (ссылки – в site.json → footer.links), соцсети
+// Подвал всего сайта: имя, колонки ссылок (site.json → footer.cols), соцсети, копирайт
 import site from '../data/site.json';
 import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = (l: { path?: string; href?: string }) => l.href ?? base + (l.path ?? '');
 ---
 <footer class="footer">
-  <div class="footer__left">
+  <div class="footer__brand">
+    <b class="footer__name">{site.name}</b>
+    <div class="footer__social">
+      {site.socials.map((s) => (
+        <a href={s.href} class="hicon" aria-label={s.name} title={s.name} target="_blank" rel="noopener"><Icon name={s.icon} /></a>
+      ))}
+    </div>
     <span class="footer__copy">{site.footer.copy}</span>
-    <nav class="footer__links" aria-label="Документы">
-      {site.footer.links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+  {site.footer.cols.map((c) => (
+    <nav class="footer__col" aria-label={c.title}>
+      <span class="footer__title">{c.title}</span>
+      {c.links.map((l) => <a href={url(l)} target={l.href?.startsWith('http') ? '_blank' : undefined} rel={l.href?.startsWith('http') ? 'noopener' : undefined}>{l.label}</a>)}
     </nav>
-  </div>
-  <div class="footer__social">
-    {site.socials.map((s) => (
-      <a href={s.href} class="hicon" aria-label={s.name} title={s.name} target="_blank" rel="noopener"><Icon name={s.icon} /></a>
-    ))}
-  </div>
+  ))}
 </footer>
