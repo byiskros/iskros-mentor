@@ -239,7 +239,7 @@
     }
   },
   "lead": {
-    "endpoint": "",
+    "endpoint": "https://script.google.com/macros/s/AKfycbxAbPlTpHxnzSovHomV1cTqv5gHXtBR0syVXki2NR-P469X8gvglWAAyaJwT6OJwFU-/exec",
     "title": "Бесплатный разбор",
     "text": "Оставьте контакт – напишу в течение дня и договоримся о времени созвона",
     "fallback": "https://t.me/iskros",
