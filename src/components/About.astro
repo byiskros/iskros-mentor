@@ -39,7 +39,7 @@ const loop = [...projects, ...projects]; // дубль для бесшовной
     <ul class="marquee__track">
       {loop.map((p, i) => (
         <li class="proj" aria-hidden={i >= projects.length ? 'true' : undefined}>
-          <span class="proj__img"><img src={`${base}${p.image}`} alt={i < projects.length ? `Макет: ${p.name}` : ''} loading="lazy" decoding="async" /></span>
+          <span class="proj__img"><img src={`${base}${p.image}`} alt={i < projects.length ? `Макет: ${p.name}` : ''} loading="eager" decoding="async" /></span>
           <b class="proj__name">{p.name}</b>
           <span class="proj__text">{p.text}</span>
         </li>

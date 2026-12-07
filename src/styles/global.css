@@ -314,6 +314,14 @@ a { color: var(--text); }
 .bento__covers img:nth-child(1):hover { transform: rotate(3deg) translateY(4px); }
 .bento__covers img:nth-child(2):hover { transform: rotate(-9deg) translateY(-12px); }
 @media (prefers-reduced-motion: reduce) { .bento__covers img { transition: none; } }
+/* Мобильные: бенто в одну колонку, обложки покрупнее */
+@media (max-width: 760px) {
+  .bento { grid-template-columns: 1fr; }
+  .bcard--books, .bcard--wide { grid-row: auto; grid-column: auto; }
+  .bcard--books { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+  .bcard--books .bento__covers { flex: 0 0 52%; margin: 0; padding: 12px 0; }
+  .bcard__t { word-break: normal; overflow-wrap: anywhere; }
+}
 .xp { margin: 8px 0 0; }
 .xp__row { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding: 20px 0; border-top: 1px solid var(--border); }
 .xp__row:last-child { border-bottom: 1px solid var(--border); }
