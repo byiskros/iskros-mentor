@@ -1,40 +1,38 @@
 ---
-// Блок «Результаты студентов»: карусель скриншотов до правого края экрана + просмотр скрина целиком
+// Блок «Результаты студентов»: бесконечная лента скриншотов (как проекты в «Обо мне») + просмотр скрина целиком
 import cases from '../data/cases.json';
 import site from '../data/site.json';
-import CarouselScript from './CarouselScript.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const tg = site.offersLink ?? site.socials.find((s) => s.icon === 'telegram')?.href; // пост с подборкой офферов
 const CARD_W = 360, IMG_H = 320;
+const loop = [...cases, ...cases]; // дубль для бесшовной анимации
 // какую часть скрина показывать: задается в данных (focus) или по умолчанию — короткие по центру, длинные сверху
 const align = (c) => {
   const f = c.focus ?? (c.h * CARD_W / c.w <= IMG_H ? 'center' : 'start');
   return f === 'end' ? 'flex-end' : f === 'center' ? 'center' : 'flex-start';
 };
 ---
-<section id="cases" class="sec" data-carousel>
+<section id="cases" class="sec">
   <div class="ccar__head">
     <div>
       <span class="tag">Кейсы</span>
       <h2 class="h2">Результаты студентов</h2>
     </div>
-    <div class="ccar__arrows">
-      <button type="button" class="ccar__btn" data-dir="-1" aria-label="Назад" aria-controls="ccar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg></button>
-      <button type="button" class="ccar__btn" data-dir="1" aria-label="Вперед" aria-controls="ccar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-    </div>
   </div>
-  <div class="ccar" id="ccar" tabindex="0" aria-label="Кейсы студентов">
-    {cases.map((c) => (
-      <figure class="ccard">
-        <button type="button" class="ccard__img" style={`justify-content:${align(c)}`} data-src={`${base}${c.image}`} aria-label={`Открыть скриншот: ${c.title}`}>
-          <img src={`${base}${c.image}`} alt="" width={c.w} height={c.h} loading="lazy" decoding="async" />
-        </button>
-        <figcaption>
-          <b class="case__title">{c.title}</b>
-          <span class="case__author">{c.author || '@ник_в_telegram'}</span>
-        </figcaption>
-      </figure>
-    ))}
+  <div class="marquee marquee--cases" id="ccar" aria-label="Кейсы студентов">
+    <ul class="marquee__track">
+      {loop.map((c, i) => (
+        <li class="ccard" aria-hidden={i >= cases.length ? 'true' : undefined}>
+          <button type="button" class="ccard__img" style={`justify-content:${align(c)}`} data-src={`${base}${c.image}`} aria-label={`Открыть скриншот: ${c.title}`} tabindex={i >= cases.length ? -1 : undefined}>
+            <img src={`${base}${c.image}`} alt="" width={c.w} height={c.h} loading="eager" decoding="async" />
+          </button>
+          <div class="ccard__cap">
+            <b class="case__title">{c.title}</b>
+            <span class="case__author">{c.author || '@ник_в_telegram'}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
   </div>
   {tg && (
     <p class="tglink">
@@ -64,4 +62,3 @@ const align = (c) => {
   lb.addEventListener('click', (e) => { if (e.target !== lbImg) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
 </script>
-<CarouselScript />
