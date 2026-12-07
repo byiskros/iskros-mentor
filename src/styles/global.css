@@ -496,22 +496,22 @@ a { color: var(--text); }
 }
 
 /* ===== Форма заявки ===== */
-.lead { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: rgba(8, 8, 8, .85); backdrop-filter: blur(6px); }
-.lead[hidden] { display: none; }
-.lead__box { position: relative; width: min(480px, 100%); max-height: calc(100vh - 48px); overflow: auto; padding: 36px; background: var(--surface); border: 1px solid var(--border); }
-.lead__close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
-.lead__close:hover { color: var(--text); }
-.lead__title { margin: 0 0 8px; font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
-.lead__text { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: var(--muted); }
-.lead__field { display: block; margin-bottom: 14px; }
-.lead__field span { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-2); }
-.lead__field em { font-style: normal; color: var(--muted); }
-.lead__field input, .lead__field textarea { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid #3a3a37; color: var(--text); font: inherit; font-size: 15px; resize: vertical; outline: none; transition: border-color .15s; }
-.lead__field input:focus, .lead__field textarea:focus { border-color: var(--text-2); }
-.lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.lead__consent { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 22px; font-size: 13px; line-height: 1.45; color: var(--muted); cursor: pointer; }
-.lead__consent input { margin-top: 2px; accent-color: #faf9f5; }
-.lead__consent a, .lead__status a { color: var(--text-2); }
-.lead .hbtn { --accent: #faf9f5; --on-accent: #111110; width: 100%; justify-content: center; border: 0; cursor: pointer; }
-.lead .hbtn:disabled { opacity: .6; cursor: wait; }
-.lead__status { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.lform { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 24px; background: rgba(8, 8, 8, .85); backdrop-filter: blur(6px); }
+.lform[hidden] { display: none; }
+.lform__box { position: relative; width: min(480px, 100%); max-height: calc(100vh - 48px); overflow: auto; padding: 36px; background: var(--surface); border: 1px solid var(--border); }
+.lform__close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
+.lform__close:hover { color: var(--text); }
+.lform__title { margin: 0 0 8px; font-family: var(--font-display); font-size: 28px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+.lform__text { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.lform__field { display: block; margin-bottom: 14px; }
+.lform__field span { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-2); }
+.lform__field em { font-style: normal; color: var(--muted); }
+.lform__field input, .lform__field textarea { width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid #3a3a37; color: var(--text); font: inherit; font-size: 15px; resize: vertical; outline: none; transition: border-color .15s; }
+.lform__field input:focus, .lform__field textarea:focus { border-color: var(--text-2); }
+.lform__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lform__consent { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 22px; font-size: 13px; line-height: 1.45; color: var(--muted); cursor: pointer; }
+.lform__consent input { margin-top: 2px; accent-color: #faf9f5; }
+.lform__consent a, .lform__status a { color: var(--text-2); }
+.lform .hbtn { --accent: #faf9f5; --on-accent: #111110; width: 100%; justify-content: center; border: 0; cursor: pointer; }
+.lform .hbtn:disabled { opacity: .6; cursor: wait; }
+.lform__status { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }

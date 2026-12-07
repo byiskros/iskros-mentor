@@ -5,24 +5,24 @@
 import site from '../data/site.json';
 const lead = site.lead;
 ---
-<div class="lead" id="lead" hidden data-endpoint={lead.endpoint} data-fallback={lead.fallback}>
-  <div class="lead__box" role="dialog" aria-modal="true" aria-labelledby="lead-title">
-    <button type="button" class="lead__close" aria-label="Закрыть">✕</button>
-    <form class="lead__form" novalidate>
-      <h2 class="lead__title" id="lead-title">{lead.title}</h2>
-      <p class="lead__text">{lead.text}</p>
-      <label class="lead__field"><span>Имя</span><input name="name" autocomplete="name" required /></label>
-      <label class="lead__field"><span>Telegram или телефон</span><input name="contact" autocomplete="tel" placeholder="@ник или +7…" required /></label>
-      <label class="lead__field"><span>Коротко о ситуации <em>(необязательно)</em></span><textarea name="message" rows="3" placeholder="Например: 2 года в веб-студии, хочу в продукт"></textarea></label>
-      <input class="lead__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="lead__consent"><input type="checkbox" name="consent" required /> <span>Согласен на <a href={lead.privacy} target="_blank" rel="noopener">обработку персональных данных</a></span></label>
-      <button type="submit" class="hbtn lead__submit">Отправить заявку</button>
-      <p class="lead__status" role="status" aria-live="polite"></p>
+<div class="lform" id="lead" hidden data-endpoint={lead.endpoint} data-fallback={lead.fallback}>
+  <div class="lform__box" role="dialog" aria-modal="true" aria-labelledby="lead-title">
+    <button type="button" class="lform__close" aria-label="Закрыть">✕</button>
+    <form class="lform__form" novalidate>
+      <h2 class="lform__title" id="lead-title">{lead.title}</h2>
+      <p class="lform__text">{lead.text}</p>
+      <label class="lform__field"><span>Имя</span><input name="name" autocomplete="name" required /></label>
+      <label class="lform__field"><span>Telegram или телефон</span><input name="contact" autocomplete="tel" placeholder="@ник или +7…" required /></label>
+      <label class="lform__field"><span>Коротко о ситуации <em>(необязательно)</em></span><textarea name="message" rows="3" placeholder="Например: 2 года в веб-студии, хочу в продукт"></textarea></label>
+      <input class="lform__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="lform__consent"><input type="checkbox" name="consent" required /> <span>Согласен на <a href={lead.privacy} target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+      <button type="submit" class="hbtn lform__submit">Отправить заявку</button>
+      <p class="lform__status" role="status" aria-live="polite"></p>
     </form>
-    <div class="lead__done" hidden>
-      <h2 class="lead__title">Заявка отправлена</h2>
-      <p class="lead__text">Спасибо! Напишу вам в&nbsp;течение дня.</p>
-      <button type="button" class="hbtn lead__ok">Хорошо</button>
+    <div class="lform__done" hidden>
+      <h2 class="lform__title">Заявка отправлена</h2>
+      <p class="lform__text">Спасибо! Напишу вам в&nbsp;течение дня.</p>
+      <button type="button" class="hbtn lform__ok">Хорошо</button>
     </div>
   </div>
 </div>
@@ -30,8 +30,8 @@ const lead = site.lead;
 <script>
   const box = document.getElementById('lead')!;
   const form = box.querySelector('form')!;
-  const done = box.querySelector<HTMLElement>('.lead__done')!;
-  const status = box.querySelector<HTMLElement>('.lead__status')!;
+  const done = box.querySelector<HTMLElement>('.lform__done')!;
+  const status = box.querySelector<HTMLElement>('.lform__status')!;
   const endpoint = box.dataset.endpoint || '';
   let source = '';
   let opener: HTMLElement | null = null;
@@ -51,22 +51,22 @@ const lead = site.lead;
     e.preventDefault(); open(a);
   });
   box.addEventListener('click', (e) => { if (e.target === box) close(); });
-  box.querySelector('.lead__close')!.addEventListener('click', close);
-  box.querySelector('.lead__ok')!.addEventListener('click', close);
+  box.querySelector('.lform__close')!.addEventListener('click', close);
+  box.querySelector('.lform__ok')!.addEventListener('click', close);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.checkValidity()) { status.textContent = 'Заполните имя, контакт и отметьте согласие'; return; }
-    const btn = form.querySelector<HTMLButtonElement>('.lead__submit')!;
+    const btn = form.querySelector<HTMLButtonElement>('.lform__submit')!;
     btn.disabled = true; status.textContent = 'Отправляем…';
     const data = new URLSearchParams(new FormData(form) as any);
     data.set('source', source); data.set('page', location.href);
     try {
-      const r = await fetch(endpoint, { method: 'POST', body: data });
-      if (!r.ok) throw new Error(String(r.status));
+      // no-cors: Google Apps Script не отдает CORS-заголовки, ответ прочитать нельзя, но заявка доходит
+      await fetch(endpoint, { method: 'POST', body: data, mode: 'no-cors' });
       form.reset(); form.hidden = true; done.hidden = false;
-      done.querySelector<HTMLButtonElement>('.lead__ok')!.focus();
+      done.querySelector<HTMLButtonElement>('.lform__ok')!.focus();
     } catch {
       status.innerHTML = `Не получилось отправить. Напишите мне в <a href="${box.dataset.fallback}" target="_blank" rel="noopener">Telegram</a>`;
     } finally { btn.disabled = false; }
