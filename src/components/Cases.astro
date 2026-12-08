@@ -11,6 +11,15 @@ const align = (c) => {
   const f = c.focus ?? (c.h * CARD_W / c.w <= IMG_H ? 'center' : 'start');
   return f === 'end' ? 'flex-end' : f === 'center' ? 'center' : 'flex-start';
 };
+// Маркер: marks = [[x, y, ширина, высота], …] в процентах от скрина. Длинный скрин сдвигаем так, чтобы маркер был в кадре.
+const shift = (c) => {
+  const h = c.h * CARD_W / c.w;
+  if (!c.marks?.length || h <= IMG_H) return null;
+  const ys = c.marks.map(([, y, , mh]) => (y + mh / 2) / 100 * h);
+  const center = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const off = Math.max(0, Math.min(center - IMG_H / 2, h - IMG_H));
+  return (off / h * 100).toFixed(2);
+};
 ---
 <section id="cases" class="sec">
   <div class="ccar__head">
@@ -23,8 +32,11 @@ const align = (c) => {
     <ul class="marquee__track">
       {loop.map((c, i) => (
         <li class="ccard" aria-hidden={i >= cases.length ? 'true' : undefined}>
-          <button type="button" class="ccard__img" style={`justify-content:${align(c)}`} data-src={`${base}${c.image}`} aria-label={`Открыть скриншот: ${c.title}`} tabindex={i >= cases.length ? -1 : undefined}>
-            <img src={`${base}${c.image}`} alt="" width={c.w} height={c.h} loading="eager" decoding="async" />
+          <button type="button" class="ccard__img" style={shift(c) ? '' : `justify-content:${align(c)}`} data-src={`${base}${c.image}`} aria-label={`Открыть скриншот: ${c.title}`} tabindex={i >= cases.length ? -1 : undefined}>
+            <span class="ccard__pic" style={shift(c) ? `transform:translateY(-${shift(c)}%)` : undefined}>
+              <img src={`${base}${c.image}`} alt="" width={c.w} height={c.h} loading="eager" decoding="async" />
+              {c.marks?.map(([x, y, w, h], k) => <i class="mark" style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%;--d:${k * 0.15}s`} />)}
+            </span>
           </button>
           <div class="ccard__cap">
             <b class="case__title">{c.title}</b>
