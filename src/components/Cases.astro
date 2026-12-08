@@ -40,6 +40,7 @@ const shift = (c) => {
           </button>
           <div class="ccard__cap">
             <b class="case__title">{c.title}</b>
+            {c.note && <p class="case__note">{c.note}</p>}
             <span class="case__author">{c.author || '@ник_в_telegram'}</span>
           </div>
         </li>

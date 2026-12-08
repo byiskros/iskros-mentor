@@ -518,3 +518,6 @@ a { color: var(--text); }
 .lform .hbtn { --accent: #faf9f5; --on-accent: #111110; width: 100%; justify-content: center; border: 0; cursor: pointer; }
 .lform .hbtn:disabled { opacity: .6; cursor: wait; }
 .lform__status { min-height: 20px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+/* Короткое пояснение под кейсом */
+.case__note { margin: 6px 0 8px; font-size: 13px; line-height: 1.45; color: var(--muted); }
