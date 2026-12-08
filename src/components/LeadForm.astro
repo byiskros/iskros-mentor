@@ -63,8 +63,10 @@ const lead = site.lead;
     const data = new URLSearchParams(new FormData(form) as any);
     data.set('source', source); data.set('page', location.href);
     try {
-      // no-cors: Google Apps Script не отдает CORS-заголовки, ответ прочитать нельзя, но заявка доходит
-      await fetch(endpoint, { method: 'POST', body: data, mode: 'no-cors' });
+      // sendBeacon: отправка «выстрелил и забыл». Google отвечает редиректом, который в части сетей не грузится,
+      // но заявка записывается уже на первом запросе – поэтому ответ не ждем.
+      const sent = navigator.sendBeacon?.(endpoint, data);
+      if (!sent) await fetch(endpoint, { method: 'POST', body: data, mode: 'no-cors' });
       form.reset(); form.hidden = true; done.hidden = false;
       done.querySelector<HTMLButtonElement>('.lform__ok')!.focus();
     } catch {
