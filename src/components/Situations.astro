@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
             <span class="sgrow__chip sgrow__chip--to">{s.grow[1]}</span>
           </span>
         ) : s.logos ? (
-          <span class="slogos" aria-label={`Платформы для портфолио: ${s.logos.map((l) => l.name).join(', ')}`} role="img">
+          <span class="slogos" aria-label={s.logos.map((l) => l.name).join(', ')} role="img">
             {s.logos.map((l) => (
               <span class="slogos__item" style={`--bg:${l.bg};--fg:${l.fg ?? '#fff'}`}>
                 {l.photo ? <img class="slogos__photo" src={`${base}${l.photo}`} alt="" loading="lazy" />
