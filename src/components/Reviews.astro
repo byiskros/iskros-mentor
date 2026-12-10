@@ -20,6 +20,7 @@ import CarouselScript from './CarouselScript.astro';
         <div class="rcard__video">
           <iframe src={`${r.embed}?preload=0`} title={`Видеоотзыв: ${r.name}`} loading="lazy"
             allow="autoplay; fullscreen; picture-in-picture; encrypted-media;" allowfullscreen></iframe>
+          <button type="button" class="rcard__cover" data-embed={r.embed} aria-label={`Смотреть отзыв: ${r.name}`}></button>
         </div>
         <figcaption><span class="rcard__name">{r.name}</span>{r.nick && <span class="rcard__nick">{r.nick}</span>}</figcaption>
       </figure>
@@ -27,3 +28,14 @@ import CarouselScript from './CarouselScript.astro';
   </div>
 </section>
 <CarouselScript />
+<script>
+  // Прозрачная крышка над видео: пока видео не запущено, свайп и прокрутка тачпадом листают карусель,
+  // а не уходят в плеер. По клику крышка убирается и видео стартует.
+  document.querySelectorAll<HTMLButtonElement>('.rcard__cover').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = b.parentElement!.querySelector('iframe')!;
+      f.src = `${b.dataset.embed}?autoplay=1`;
+      b.remove();
+    });
+  });
+</script>
