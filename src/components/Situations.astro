@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         {s.logos ? (
           <span class="slogos" aria-label={`Платформы для портфолио: ${s.logos.map((l) => l.name).join(', ')}`} role="img">
             {s.logos.map((l) => (
-              <span class="slogos__item" title={l.name}><i style={`--src:url(${base}tools/${l.file});width:${l.h}px;height:${l.h}px`} /></span>
+              <span class="slogos__item" title={l.name} style={`--bg:${l.bg};--fg:${l.fg}`}><i style={`--src:url(${base}tools/${l.file});width:${l.h}px;height:${l.h}px`} /></span>
             ))}
           </span>
         ) : (

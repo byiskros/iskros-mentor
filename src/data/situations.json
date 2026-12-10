@@ -7,17 +7,23 @@
       {
         "name": "hh.ru",
         "file": "hh.png",
-        "h": 22
+        "h": 22,
+        "bg": "#d6001c",
+        "fg": "#fff"
       },
       {
         "name": "LinkedIn",
         "file": "linkedin-in.png",
-        "h": 18
+        "h": 18,
+        "bg": "#0a66c2",
+        "fg": "#fff"
       },
       {
         "name": "Telegram",
         "file": "telegram.png",
-        "h": 20
+        "h": 20,
+        "bg": "#2aabee",
+        "fg": "#fff"
       }
     ]
   },
@@ -29,22 +35,30 @@
       {
         "name": "Framer",
         "file": "framer.png",
-        "h": 18
+        "h": 18,
+        "bg": "#000",
+        "fg": "#fff"
       },
       {
         "name": "Tilda",
         "file": "tilda.png",
-        "h": 22
+        "h": 22,
+        "bg": "#fff",
+        "fg": "#000"
       },
       {
         "name": "Behance",
         "file": "behance.png",
-        "h": 22
+        "h": 22,
+        "bg": "#0057ff",
+        "fg": "#fff"
       },
       {
         "name": "Dribbble",
         "file": "dribbble.png",
-        "h": 22
+        "h": 22,
+        "bg": "#ea4c89",
+        "fg": "#fff"
       }
     ]
   },
