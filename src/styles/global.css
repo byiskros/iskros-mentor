@@ -531,3 +531,6 @@ a { color: var(--text); }
 .slogos__item i { display: block; background: var(--text); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .scard:hover .slogos__item { transform: translateX(calc(var(--k, 0) * 4px)); }
 .slogos__item:nth-child(2) { --k: 1; } .slogos__item:nth-child(3) { --k: 2; } .slogos__item:nth-child(4) { --k: 3; }
+
+/* Аватарка в строке «Другой запрос?» */
+.srow__ava { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--surface), 0 0 0 5px var(--border); }
