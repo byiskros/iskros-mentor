@@ -523,3 +523,11 @@ a { color: var(--text); }
 
 /* Короткое пояснение под кейсом */
 .case__note { margin: 6px 0 8px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* Логотипы платформ для портфолио: кружки внахлест */
+.slogos { display: flex; height: 44px; }
+.slogos__item { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--surface); transition: transform .2s; }
+.slogos__item:first-child { margin-left: 0; }
+.slogos__item i { display: block; background: var(--text); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.scard:hover .slogos__item { transform: translateX(calc(var(--k, 0) * 4px)); }
+.slogos__item:nth-child(2) { --k: 1; } .slogos__item:nth-child(3) { --k: 2; } .slogos__item:nth-child(4) { --k: 3; }

@@ -2,6 +2,7 @@
 // Блок «С чем я помогаю»: карточки с иконкой, заголовком и текстом + строка «Другой запрос?»
 import situations from '../data/situations.json';
 import Icon from './Icon.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section id="situations" class="sec">
   <span class="tag">Ситуация</span>
@@ -9,7 +10,15 @@ import Icon from './Icon.astro';
   <div class="scards">
     {situations.map((s) => (
       <div class="scard">
-        <span class="scard__icon"><Icon name={s.icon} /></span>
+        {s.logos ? (
+          <span class="slogos" aria-label={`Платформы для портфолио: ${s.logos.map((l) => l.name).join(', ')}`} role="img">
+            {s.logos.map((l) => (
+              <span class="slogos__item" title={l.name}><i style={`--src:url(${base}tools/${l.file});width:${l.h}px;height:${l.h}px`} /></span>
+            ))}
+          </span>
+        ) : (
+          <span class="scard__icon"><Icon name={s.icon} /></span>
+        )}
         <h3 class="scard__title">{s.title}</h3>
         <p class="scard__text">{s.text}</p>
       </div>
