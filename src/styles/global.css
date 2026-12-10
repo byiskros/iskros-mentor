@@ -419,7 +419,7 @@ a { color: var(--text); }
 .plan__price b { font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); white-space: nowrap; }
 .plan__price span { font-size: 13px; color: var(--muted); white-space: nowrap; }
 /* Бесплатный разбор – главный акцент блока */
-.plan--free { background: var(--surface); border-color: var(--text); box-shadow: 0 0 0 1px var(--text), 0 12px 40px -12px rgba(91,140,255,.35); }
+.plan--free { background: var(--surface); border-color: var(--text); box-shadow: 0 0 0 1px var(--text), 0 12px 40px -12px rgba(212,168,87,.28); }
 .plan--free { margin-top: 8px; }
 .plan--free .plan__title { font-size: 20px; }
 .plan--free .plan__text { color: var(--text-2); }
