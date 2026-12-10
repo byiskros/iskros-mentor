@@ -66,22 +66,9 @@
     "title": "Мало опыта, нужны сильные кейсы",
     "text": "Усилим учебные проекты или создадим новый под реальную задачу пользователя – с исследованием и аргументацией решений",
     "icon": "target",
-    "logos": [
-      {
-        "name": "Кейс студента",
-        "photo": "portfolio/artem.jpg",
-        "bg": "var(--surface)"
-      },
-      {
-        "name": "Кейс студента",
-        "photo": "portfolio/azamat.jpg",
-        "bg": "var(--surface)"
-      },
-      {
-        "name": "Кейс студента",
-        "photo": "portfolio/irina.jpg",
-        "bg": "var(--surface)"
-      }
+    "grow": [
+      "Junior",
+      "Middle"
     ]
   },
   {

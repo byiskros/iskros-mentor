@@ -539,3 +539,8 @@ a { color: var(--text); }
 .slogos__item { overflow: hidden; }
 .slogos__photo { width: 100% !important; height: 100% !important; object-fit: cover; }
 .srow .scard__title { font-size: 16px; }
+/* «Мало опыта»: ступеньки роста Junior → Middle */
+.sgrow { display: flex; align-items: center; gap: 10px; height: 44px; }
+.sgrow__chip { display: inline-grid; place-items: center; height: 32px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.sgrow__chip--to { border-color: transparent; background: var(--gold); color: #1f1e1d; font-weight: 600; transform: translateY(-6px); }
+.sgrow__arrow { color: var(--gold); transform: rotate(-12deg); }
