@@ -11,7 +11,7 @@
     "logos": [
       {
         "name": "Framer",
-        "file": "framer.svg",
+        "file": "framer.png",
         "h": 18
       },
       {
@@ -20,14 +20,14 @@
         "h": 22
       },
       {
-        "name": "Figma",
-        "file": "figma.png",
-        "h": 20
+        "name": "Behance",
+        "file": "behance.png",
+        "h": 22
       },
       {
-        "name": "Behance",
-        "file": "behance.svg",
-        "h": 24
+        "name": "Dribbble",
+        "file": "dribbble.png",
+        "h": 22
       }
     ]
   },
