@@ -14,7 +14,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <span class="slogos" aria-label={`Платформы для портфолио: ${s.logos.map((l) => l.name).join(', ')}`} role="img">
             {s.logos.map((l) => (
               <span class="slogos__item" style={`--bg:${l.bg};--fg:${l.fg ?? '#fff'}`}>
-                {l.text ? <b>{l.text}</b>
+                {l.photo ? <img class="slogos__photo" src={`${base}${l.photo}`} alt="" loading="lazy" />
+                  : l.text ? <b>{l.text}</b>
                   : l.color ? <img src={`${base}tools/${l.file}`} alt="" style={`height:${l.h}px`} />
                   : <i style={`--src:url(${base}tools/${l.file});width:${l.h}px;height:${l.h}px`} />}
               </span>
