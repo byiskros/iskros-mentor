@@ -1,10 +1,47 @@
 {
   "title": "Инструменты, с которыми работаем",
   "items": [
-    { "name": "Figma", "file": "figma.png", "ratio": 0.671, "h": 40 },
-    { "name": "Claude", "file": "claude.png", "ratio": 1, "h": 36 },
-    { "name": "ChatGPT", "file": "chatgpt.png", "ratio": 0.988, "h": 36 },
-    { "name": "Tilda", "file": "tilda.png", "ratio": 1, "h": 36 },
-    { "name": "LinkedIn", "file": "linkedin.png", "ratio": 1, "h": 32 }
+    {
+      "name": "Figma",
+      "file": "figma.png",
+      "ratio": 0.671,
+      "h": 40
+    },
+    {
+      "name": "Framer",
+      "file": "framer.png",
+      "ratio": 0.665,
+      "h": 34
+    },
+    {
+      "name": "Claude",
+      "file": "claude.png",
+      "ratio": 1,
+      "h": 36
+    },
+    {
+      "name": "ChatGPT",
+      "file": "chatgpt.png",
+      "ratio": 0.988,
+      "h": 36
+    },
+    {
+      "name": "Tilda",
+      "file": "tilda.png",
+      "ratio": 1,
+      "h": 36
+    },
+    {
+      "name": "LinkedIn",
+      "file": "linkedin.png",
+      "ratio": 1,
+      "h": 32
+    },
+    {
+      "name": "GitHub",
+      "file": "github.svg",
+      "ratio": 1,
+      "h": 34
+    }
   ]
 }
