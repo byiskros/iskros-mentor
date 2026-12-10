@@ -25,7 +25,7 @@
         const s = 1 + Math.random() * 1.1;
         const blue = Math.random() < 0.3;
         const p = document.createElement('span');
-        p.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;border-radius:50%;pointer-events:none;z-index:1000;background:${blue ? '#ecd29b' : '#faf9f5'};box-shadow:0 0 ${s * 3}px ${blue ? '#d4a857' : 'rgba(250,249,245,.8)'}`;
+        p.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;border-radius:50%;pointer-events:none;z-index:1000;background:${blue ? '#dcbd86' : '#faf9f5'};box-shadow:0 0 ${s * 3}px ${blue ? '#c39a55' : 'rgba(250,249,245,.8)'}`;
         document.body.appendChild(p);
         p.animate(
           [

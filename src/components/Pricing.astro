@@ -10,7 +10,7 @@ const monthly = (price: number) => Math.ceil(price / pricing.installmentMonths);
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const stars = (n: number, col: string) => Array.from({ length: n }, () => `${(rnd() * 100).toFixed(2)}vw ${(Math.pow(rnd(), 0.6) * 400).toFixed(0)}px ${col}`).join(',');
-const starLayers = [stars(160, 'rgba(250,249,245,.35)'), stars(40, 'rgba(250,249,245,.6)'), stars(30, 'rgba(236,210,155,.6)')];
+const starLayers = [stars(160, 'rgba(250,249,245,.35)'), stars(40, 'rgba(250,249,245,.6)'), stars(30, 'rgba(220,189,134,.6)')];
 ---
 <section id="pricing" class="sec glowsec">
   <div class="glow" aria-hidden="true">
@@ -76,7 +76,7 @@ const starLayers = [stars(160, 'rgba(250,249,245,.35)'), stars(40, 'rgba(250,249
         const r = p.d * k, px = ox + Math.cos(p.a) * r * 1.4, py = oy + Math.sin(p.a) * r;
         if (py < 0 || px < 0 || px > W) { Object.assign(p, mk(false)); continue; }
         const al = Math.min(1, p.d / 80) * (1 - Math.min(1, r / (H * 1.1))) * 0.6;
-        x.fillStyle = p.b ? `rgba(236,210,155,${al})` : `rgba(250,249,245,${al * 0.8})`;
+        x.fillStyle = p.b ? `rgba(220,189,134,${al})` : `rgba(250,249,245,${al * 0.8})`;
         x.beginPath(); x.arc(px, py, p.s * k, 0, 7); x.fill();
       }
       if (on && !still) requestAnimationFrame(frame);
