@@ -70,6 +70,35 @@
   {
     "title": "Не хватает конкретных навыков",
     "text": "Прокачаем то, что проседает: исследования, продуктовый подход, работу с нейросетями. На практике и на ваших задачах",
-    "icon": "zap"
+    "icon": "zap",
+    "logos": [
+      {
+        "name": "Figma",
+        "file": "figma-color.png",
+        "h": 22,
+        "bg": "#1e1e1e",
+        "color": true
+      },
+      {
+        "name": "Claude",
+        "file": "claude.png",
+        "h": 22,
+        "bg": "#d97757",
+        "fg": "#fff"
+      },
+      {
+        "name": "ChatGPT",
+        "file": "chatgpt.png",
+        "h": 22,
+        "bg": "#000",
+        "fg": "#fff"
+      },
+      {
+        "name": "UX",
+        "text": "UX",
+        "bg": "var(--gold)",
+        "fg": "#1f1e1d"
+      }
+    ]
   }
 ]

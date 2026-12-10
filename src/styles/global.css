@@ -534,3 +534,5 @@ a { color: var(--text); }
 
 /* Аватарка в строке «Другой запрос?» */
 .srow__ava { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; box-shadow: 0 0 0 1px var(--border), 0 0 0 4px var(--surface), 0 0 0 5px var(--border); }
+.slogos__item b { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+.slogos__item img { display: block; width: auto; }
