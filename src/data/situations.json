@@ -45,20 +45,6 @@
         "h": 22,
         "bg": "#fff",
         "fg": "#000"
-      },
-      {
-        "name": "Behance",
-        "file": "behance.png",
-        "h": 22,
-        "bg": "#0057ff",
-        "fg": "#fff"
-      },
-      {
-        "name": "Dribbble",
-        "file": "dribbble.png",
-        "h": 22,
-        "bg": "#ea4c89",
-        "fg": "#fff"
       }
     ]
   },
