@@ -203,6 +203,12 @@
       "file": "sima-land.svg",
       "ratio": 2.59,
       "h": 27
+    },
+    {
+      "name": "Госуслуги",
+      "file": "gosuslugi.png",
+      "ratio": 0.91,
+      "h": 40
     }
   ],
   "login": {
