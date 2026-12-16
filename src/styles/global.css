@@ -569,11 +569,7 @@ a { color: var(--text); }
 .rcard__cover { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .story__ava--txt { display: grid; place-items: center; flex: none; background: var(--gold); color: #1f1e1d; font-weight: 600; font-size: 16px; }
 .story:not(:has(.story__port)) .story__offer { margin-top: 0; }
-/* Большие кейсы: три в ряд на десктопе */
-@media (min-width: 1000px) {
-  .stories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .story { position: relative; }
-  .story__port { aspect-ratio: 4 / 3; }
-  .story__offer { position: absolute; top: 20px; right: 16px; float: none; width: 62%; max-width: 250px; max-height: 240px; margin: 0; }
-  .story__title { font-size: 18px; }
-}
+/* Большие кейсы: горизонтальная лента со стрелками */
+.stories.ccar { display: flex; grid-template-columns: none; margin-bottom: 40px; }
+.ccar .story { flex: 0 0 560px; scroll-snap-align: start; }
+@media (max-width: 640px) { .ccar .story { flex-basis: 88%; } }
