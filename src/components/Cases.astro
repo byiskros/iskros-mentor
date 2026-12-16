@@ -64,6 +64,7 @@ const shift = (c) => {
                 {c.name && <b class="story__name">{c.name}</b>}
                 {c.nick && <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener">{c.nick}</a>}
               </div>
+              {c.logo && <i class="story__co" style={`--src:url(${base}logos/${c.logo.file});aspect-ratio:${c.logo.ratio}`} aria-hidden="true"></i>}
             </div>
           </div>
         </li>
