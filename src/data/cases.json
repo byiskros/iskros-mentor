@@ -21,7 +21,8 @@
     "portfolio": "students/vladimir-portfolio.jpg",
     "portfolioPos": "center 75%",
     "offerW": 230,
-    "offerUp": 230
+    "offerUp": 230,
+    "quote": "Да, подписано! Все как в оффере 360к гросс… можно скринить и показывать в достижениях твоих учеников"
   },
   {
     "title": "Оффер в банк на 300к+",
@@ -105,7 +106,8 @@
     "portfolio": "students/artem-portfolio.jpg",
     "portfolioPos": "center 75%",
     "offerW": 320,
-    "offerUp": 215
+    "offerUp": 215,
+    "quote": "Илья, я получил оффер! Так что теперь я работаю на Европу. Спасибо тебе большое и за помощь, и за материалы"
   },
   {
     "title": "Оффер в X5 Retail Group",
@@ -125,7 +127,8 @@
     "name": "Артем Саркисян",
     "did": "Собрали сильное портфолио и резюме, откликались много, подготовились к собеседованиям и тестовому",
     "avatar": "students/sarkisian-avatar.jpg",
-    "portfolio": "students/sarkisian-portfolio.jpg"
+    "portfolio": "students/sarkisian-portfolio.jpg",
+    "quote": "Наконец-то получил оффер в X5. Спасибо большое за помощь с портфолио, поддержку и советы!"
   },
   {
     "title": "Оффер в банк на 250 000 ₽",
@@ -272,7 +275,8 @@
     "portfolioPos": "center top",
     "name": "Никита Мильчуков",
     "offerW": 340,
-    "offerUp": 150
+    "offerUp": 150,
+    "quote": "Илья, привет! Сегодня первый рабочий день в Альфе, ура)"
   },
   {
     "title": "Оклад 200 000 ₽ на удаленке",

@@ -49,9 +49,13 @@ const shift = (c) => {
             </button>
           )}
           <div class="story__body">
-            <button type="button" class="story__shot story__offer" style={[c.focus === 'end' ? 'justify-content:flex-end' : c.focus === 'center' ? 'justify-content:center' : '', c.offerW ? `--ow:${c.offerW}px` : '', c.offerUp ? `--oup:-${c.offerUp}px` : ''].filter(Boolean).join(';') || undefined} data-src={`${base}${c.image}`} aria-label={`Скриншот: ${c.title}`}>
-              <img src={`${base}${c.image}`} alt="" loading="lazy" decoding="async" />
-            </button>
+            <b class="story__title">{c.title}</b>
+            {c.quote && (
+              <button type="button" class="story__quote" data-src={`${base}${c.image}`} aria-label={`Открыть переписку: ${c.title}`}>
+                <span class="story__qtext">«{c.quote}»</span>
+                <span class="story__qmore">Смотреть переписку</span>
+              </button>
+            )}
             <div class="story__who">
               {c.avatar
                 ? <img class="story__ava" src={`${base}${c.avatar}`} alt="" width="40" height="40" loading="lazy" />
@@ -61,9 +65,6 @@ const shift = (c) => {
                 <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener">{c.nick}</a>
               </div>
             </div>
-            <b class="story__title">{c.logo && <i class="story__logo" style={`--src:url(${base}logos/${c.logo.file});aspect-ratio:${c.logo.ratio}`} aria-hidden="true"></i>}{c.title}</b>
-            {c.before && <p class="story__line">{c.before}</p>}
-            {c.did && <p class="story__line">{c.did}</p>}
           </div>
         </li>
       ))}
@@ -107,7 +108,7 @@ const shift = (c) => {
   let opener: HTMLElement | null = null;
   const close = () => { lb.hidden = true; opener?.focus(); };
   car.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('.ccard__img, .story__shot');
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.ccard__img, .story__shot, .story__quote');
     if (!t) return;
     opener = t; lbImg.src = t.dataset.src!; lb.hidden = false;
     lb.querySelector<HTMLButtonElement>('.lightbox__close')!.focus();

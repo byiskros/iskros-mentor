@@ -579,3 +579,10 @@ a { color: var(--text); }
 /* Плашка «Портфолио» поверх скрина */
 .story__chip { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1; color: #f3efe6; background: rgba(24, 23, 21, .55); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .story__chip svg { color: var(--gold-2); }
+/* Большие кейсы: цитата студента вместо скрина */
+.story__body { display: flex; flex-direction: column; flex: 1; }
+.story__quote { display: block; margin: 14px 0 20px; padding: 2px 0 2px 16px; border: 0; border-left: 2px solid var(--gold); background: none; text-align: left; font: inherit; color: inherit; cursor: zoom-in; }
+.story__qtext { display: block; font-size: 16px; line-height: 1.5; color: var(--text); }
+.story__qmore { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); transition: color .2s; }
+.story__quote:hover .story__qmore { color: var(--gold-2); }
+.story__body .story__who { margin: auto 0 0; }
