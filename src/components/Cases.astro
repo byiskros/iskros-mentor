@@ -35,19 +35,17 @@ const shift = (c) => {
     <ul class="stories">
       {stories.map((c) => (
         <li class="story">
-          <div class="story__media">
-            {c.portfolio && (
-              <button type="button" class="story__shot story__shot--wide" data-src={`${base}${c.portfolio}`} aria-label={`Портфолио: ${c.name ?? c.nick}`}>
-                <img src={`${base}${c.portfolio}`} alt="" loading="lazy" decoding="async" style={c.portfolioPos ? `object-position:${c.portfolioPos}` : undefined} />
-                <span class="story__label">Портфолио</span>
-              </button>
-            )}
-            <button type="button" class="story__shot" data-src={`${base}${c.image}`} aria-label={`Скриншот: ${c.title}`}>
+          {c.portfolio && (
+            <button type="button" class="story__shot story__port" data-src={`${base}${c.portfolio}`} aria-label={`Портфолио: ${c.name ?? c.nick}`}>
+              <img src={`${base}${c.portfolio}`} alt="" loading="lazy" decoding="async" />
+              <span class="story__label">Портфолио</span>
+            </button>
+          )}
+          <div class="story__body">
+            <button type="button" class="story__shot story__offer" data-src={`${base}${c.image}`} aria-label={`Скриншот: ${c.title}`}>
               <img src={`${base}${c.image}`} alt="" loading="lazy" decoding="async" />
               <span class="story__label">Оффер</span>
             </button>
-          </div>
-          <div class="story__body">
             <div class="story__who">
               <img class="story__ava" src={`${base}${c.avatar}`} alt="" width="40" height="40" loading="lazy" />
               <div>
