@@ -523,6 +523,12 @@ a { color: var(--text); }
 
 /* Короткое пояснение под кейсом */
 .case__note { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.ccard__cap { display: flex; flex-direction: column; flex: 1; }
+.case__who { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.4; }
+.case__sp { flex: 1; min-height: 14px; }
+.case__did { color: var(--text-2); text-wrap: pretty; }
+.case__nick { flex: none; color: var(--muted); text-decoration: none; transition: color .15s; }
+.case__nick:hover { color: var(--text); }
 
 /* Логотипы платформ для портфолио: кружки внахлест */
 .slogos { display: flex; height: 44px; }
