@@ -588,3 +588,7 @@ a { color: var(--text); }
 .story__body .story__who { margin: auto 0 0; }
 .story__co { flex: none; margin-left: auto; display: block; height: 24px; max-width: 64px; background: var(--muted); opacity: .7; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .ccar .story__port { aspect-ratio: 2.2 / 1; }
+/* Примеры портфолио: карусель */
+.pfs.ccar { display: flex; gap: 16px; margin-top: 0; }
+.ccar .pf { flex: 0 0 380px; min-width: 0; scroll-snap-align: start; }
+@media (max-width: 640px) { .ccar .pf { flex-basis: 85%; } }
