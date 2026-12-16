@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const tg = site.offersLink ?? site.socials.find((s) => s.icon === 'telegram')?.href; // пост с подборкой офферов
 const CARD_W = 360, IMG_H = 320;
 // Истории: студенты, которые разрешили показать ник, и у которых есть аватар. Остальные – в ленту.
-const stories = cases.filter((c) => c.quote);
+const stories = cases.filter((c) => c.quote).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 const rest = cases.filter((c) => !stories.includes(c));
 const loop = [...rest, ...rest]; // дубль для бесшовной анимации
 // какую часть скрина показывать: задается в данных (focus) или по умолчанию — короткие по центру, длинные сверху
