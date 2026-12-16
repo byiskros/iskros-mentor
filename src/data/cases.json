@@ -15,7 +15,11 @@
     ],
     "note": "Договор подписан, все как в оффере",
     "nick": "@iNemezis",
-    "did": "Упаковали опыт под продуктовый дизайн и собрали портфолио"
+    "did": "Упаковали опыт под продуктовый дизайн и собрали портфолио",
+    "name": "Владимир",
+    "avatar": "students/vladimir-avatar.jpg",
+    "portfolio": "students/vladimir-portfolio.jpg",
+    "portfolioPos": "center 75%"
   },
   {
     "title": "Оффер в банк на 300к+",
@@ -96,7 +100,8 @@
     "did": "Пересобрали кейсы",
     "name": "Артем",
     "avatar": "students/artem-avatar.jpg",
-    "portfolio": "students/artem-portfolio.jpg"
+    "portfolio": "students/artem-portfolio.jpg",
+    "portfolioPos": "center 75%"
   },
   {
     "title": "Оффер в X5 Retail Group",

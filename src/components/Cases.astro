@@ -38,7 +38,7 @@ const shift = (c) => {
           <div class="story__media">
             {c.portfolio && (
               <button type="button" class="story__shot story__shot--wide" data-src={`${base}${c.portfolio}`} aria-label={`Портфолио: ${c.name ?? c.nick}`}>
-                <img src={`${base}${c.portfolio}`} alt="" loading="lazy" decoding="async" />
+                <img src={`${base}${c.portfolio}`} alt="" loading="lazy" decoding="async" style={c.portfolioPos ? `object-position:${c.portfolioPos}` : undefined} />
                 <span class="story__label">Портфолио</span>
               </button>
             )}
