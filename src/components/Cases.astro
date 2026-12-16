@@ -41,8 +41,8 @@ const shift = (c) => {
             </button>
           )}
           <div class="story__body">
-            <button type="button" class="story__shot story__offer" data-src={`${base}${c.image}`} aria-label={`Скриншот: ${c.title}`}>
-              <img src={`${base}${c.image}`} alt="" loading="lazy" decoding="async" style={c.focus === 'end' ? 'object-position:left bottom' : c.focus === 'center' ? 'object-position:left center' : undefined} />
+            <button type="button" class="story__shot story__offer" style={c.focus === 'end' ? 'justify-content:flex-end' : c.focus === 'center' ? 'justify-content:center' : undefined} data-src={`${base}${c.image}`} aria-label={`Скриншот: ${c.title}`}>
+              <img src={`${base}${c.image}`} alt="" loading="lazy" decoding="async" />
             </button>
             <div class="story__who">
               <img class="story__ava" src={`${base}${c.avatar}`} alt="" width="40" height="40" loading="lazy" />
