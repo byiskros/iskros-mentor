@@ -257,7 +257,10 @@
     ],
     "note": "Первый рабочий день в Альфа‑Банке",
     "nick": "@milchukov",
-    "did": "Упаковали проекты в портфолио и подготовили резюме к поиску"
+    "did": "Упаковали проекты в портфолио и подготовили резюме к поиску",
+    "avatar": "students/milchukov-avatar.jpg",
+    "portfolio": "students/milchukov-portfolio.jpg",
+    "portfolioPos": "center top"
   },
   {
     "title": "Оклад 200 000 ₽ на удаленке",
