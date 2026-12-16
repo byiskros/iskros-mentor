@@ -526,6 +526,26 @@ a { color: var(--text); }
 .case__nick { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--muted); text-decoration: none; transition: color .15s; }
 .case__nick:hover { color: var(--text); }
 
+/* Истории студентов с ником: крупные карточки над лентой */
+.stories { list-style: none; margin: 0 0 40px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 12px; }
+.story { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); }
+.story__media { display: flex; height: 260px; border-bottom: 1px solid var(--border); }
+.story__shot { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: #1a1918; overflow: hidden; cursor: zoom-in; }
+.story__shot + .story__shot { border-left: 1px solid var(--border); }
+.story__shot--wide { flex-grow: 1.6; }
+.story__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.story__shot--wide img { object-position: center top; }
+.story__label { position: absolute; left: 12px; bottom: 12px; padding: 4px 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); background: rgba(17, 17, 16, .8); }
+.story__body { padding: 20px; }
+.story__who { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.story__ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.story__name { display: block; font-size: 15px; line-height: 1.2; color: var(--text); font-weight: 500; }
+.story__who .case__nick { margin-top: 2px; }
+.story__title { display: block; font-family: var(--font-display); font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: var(--text); }
+.story__line { display: flex; gap: 12px; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.story__line span { flex: none; width: 72px; color: var(--muted); }
+@media (max-width: 560px) { .story__media { height: 200px; } }
+
 /* Логотипы платформ для портфолио: кружки внахлест */
 .slogos { display: flex; height: 44px; }
 .slogos__item { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--border); transition: transform .2s; }

@@ -5,7 +5,10 @@ import site from '../data/site.json';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const tg = site.offersLink ?? site.socials.find((s) => s.icon === 'telegram')?.href; // пост с подборкой офферов
 const CARD_W = 360, IMG_H = 320;
-const loop = [...cases, ...cases]; // дубль для бесшовной анимации
+// Истории: студенты, которые разрешили показать ник, и у которых есть аватар. Остальные – в ленту.
+const stories = cases.filter((c) => c.nick && c.avatar);
+const rest = cases.filter((c) => !stories.includes(c));
+const loop = [...rest, ...rest]; // дубль для бесшовной анимации
 // какую часть скрина показывать: задается в данных (focus) или по умолчанию — короткие по центру, длинные сверху
 const align = (c) => {
   const f = c.focus ?? (c.h * CARD_W / c.w <= IMG_H ? 'center' : 'start');
@@ -28,11 +31,43 @@ const shift = (c) => {
       <h2 class="h2">Результаты студентов</h2>
     </div>
   </div>
+  {stories.length > 0 && (
+    <ul class="stories">
+      {stories.map((c) => (
+        <li class="story">
+          <div class="story__media">
+            {c.portfolio && (
+              <button type="button" class="story__shot story__shot--wide" data-src={`${base}${c.portfolio}`} aria-label={`Портфолио: ${c.name ?? c.nick}`}>
+                <img src={`${base}${c.portfolio}`} alt="" loading="lazy" decoding="async" />
+                <span class="story__label">Портфолио</span>
+              </button>
+            )}
+            <button type="button" class="story__shot" data-src={`${base}${c.image}`} aria-label={`Скриншот: ${c.title}`}>
+              <img src={`${base}${c.image}`} alt="" loading="lazy" decoding="async" />
+              <span class="story__label">Оффер</span>
+            </button>
+          </div>
+          <div class="story__body">
+            <div class="story__who">
+              <img class="story__ava" src={`${base}${c.avatar}`} alt="" width="40" height="40" loading="lazy" />
+              <div>
+                {c.name && <b class="story__name">{c.name}</b>}
+                <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener">{c.nick}</a>
+              </div>
+            </div>
+            <b class="story__title">{c.title}</b>
+            {c.before && <p class="story__line"><span>Было</span>{c.before}</p>}
+            {c.did && <p class="story__line"><span>Сделали</span>{c.did}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )}
   <div class="marquee marquee--cases" id="ccar" aria-label="Кейсы студентов">
     <ul class="marquee__track">
       {loop.map((c, i) => (
-        <li class="ccard" aria-hidden={i >= cases.length ? 'true' : undefined}>
-          <button type="button" class="ccard__img" style={shift(c) ? '' : `justify-content:${align(c)}`} data-src={`${base}${c.image}`} aria-label={`Открыть скриншот: ${c.title}`} tabindex={i >= cases.length ? -1 : undefined}>
+        <li class="ccard" aria-hidden={i >= rest.length ? 'true' : undefined}>
+          <button type="button" class="ccard__img" style={shift(c) ? '' : `justify-content:${align(c)}`} data-src={`${base}${c.image}`} aria-label={`Открыть скриншот: ${c.title}`} tabindex={i >= rest.length ? -1 : undefined}>
             <span class="ccard__pic" style={shift(c) ? `transform:translateY(-${shift(c)}%)` : undefined}>
               <img src={`${base}${c.image}`} alt="" width={c.w} height={c.h} loading="eager" decoding="async" />
               {c.marks?.map(([x, y, w, h], k) => <i class="mark" style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%;--d:${k * 0.15}s`} />)}
@@ -40,7 +75,7 @@ const shift = (c) => {
           </button>
           <div class="ccard__cap">
             <b class="case__title">{c.title}</b>
-            {c.nick && <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener" tabindex={i >= cases.length ? -1 : undefined}>{c.nick}</a>}
+            {c.nick && <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener" tabindex={i >= rest.length ? -1 : undefined}>{c.nick}</a>}
           </div>
         </li>
       ))}
@@ -58,7 +93,7 @@ const shift = (c) => {
 </section>
 
 <script>
-  const car = document.getElementById('ccar')!;
+  const car = document.getElementById('cases')!;
 
   // просмотр скрина целиком
   const lb = document.getElementById('lb')!;
@@ -66,7 +101,7 @@ const shift = (c) => {
   let opener: HTMLElement | null = null;
   const close = () => { lb.hidden = true; opener?.focus(); };
   car.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('.ccard__img');
+    const t = (e.target as HTMLElement).closest<HTMLElement>('.ccard__img, .story__shot');
     if (!t) return;
     opener = t; lbImg.src = t.dataset.src!; lb.hidden = false;
     lb.querySelector<HTMLButtonElement>('.lightbox__close')!.focus();
