@@ -572,6 +572,6 @@ a { color: var(--text); }
 /* Большие кейсы: три в ряд на десктопе */
 @media (min-width: 1000px) {
   .stories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .story__offer { width: 170px; max-height: 210px; margin: -90px 0 10px 16px; }
+  .story__offer { width: 220px; max-height: 280px; margin: -120px 0 10px 16px; }
   .story__title { font-size: 18px; }
 }
