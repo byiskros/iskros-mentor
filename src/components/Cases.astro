@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const tg = site.offersLink ?? site.socials.find((s) => s.icon === 'telegram')?.href; // пост с подборкой офферов
 const CARD_W = 360, IMG_H = 320;
 // Истории: студенты, которые разрешили показать ник, и у которых есть аватар. Остальные – в ленту.
-const stories = cases.filter((c) => c.nick && c.avatar);
+const stories = cases.filter((c) => c.nick && (c.avatar || c.did));
 const rest = cases.filter((c) => !stories.includes(c));
 const loop = [...rest, ...rest]; // дубль для бесшовной анимации
 // какую часть скрина показывать: задается в данных (focus) или по умолчанию — короткие по центру, длинные сверху
@@ -45,7 +45,9 @@ const shift = (c) => {
               <img src={`${base}${c.image}`} alt="" loading="lazy" decoding="async" />
             </button>
             <div class="story__who">
-              <img class="story__ava" src={`${base}${c.avatar}`} alt="" width="40" height="40" loading="lazy" />
+              {c.avatar
+                ? <img class="story__ava" src={`${base}${c.avatar}`} alt="" width="40" height="40" loading="lazy" />
+                : <span class="story__ava story__ava--txt" aria-hidden="true">{(c.name ?? c.nick.replace(/^@/, ''))[0].toUpperCase()}</span>}
               <div>
                 {c.name && <b class="story__name">{c.name}</b>}
                 <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener">{c.nick}</a>

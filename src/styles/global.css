@@ -567,3 +567,5 @@ a { color: var(--text); }
 .sgrow__arrow { color: var(--gold); transform: rotate(-12deg); }
 .rcard__video { position: relative; }
 .rcard__cover { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.story__ava--txt { display: grid; place-items: center; flex: none; background: var(--gold); color: #1f1e1d; font-weight: 600; font-size: 16px; }
+.story:not(:has(.story__port)) .story__offer { margin-top: 0; }
