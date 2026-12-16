@@ -45,7 +45,7 @@ const shift = (c) => {
           {c.portfolio && (
             <button type="button" class="story__shot story__port" data-src={`${base}${c.portfolio}`} aria-label={`Портфолио: ${c.name ?? c.nick}`}>
               <img src={`${base}${c.portfolio}`} alt="" loading="lazy" decoding="async" />
-              <span class="story__chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Портфолио</span>
+              <span class="story__chip">Портфолио</span>
             </button>
           )}
           <div class="story__body">

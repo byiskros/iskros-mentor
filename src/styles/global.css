@@ -577,5 +577,5 @@ a { color: var(--text); }
 .story__title:has(.story__logo) { display: flex; align-items: center; gap: 10px; }
 .story__logo { flex: none; display: block; height: 22px; background: var(--gold-2); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 /* Плашка «Портфолио» поверх скрина */
-.story__chip { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1; color: #f3efe6; background: rgba(24, 23, 21, .55); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.story__chip { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1; color: #f3efe6; background: rgba(24, 23, 21, .55); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
 .story__chip svg { color: var(--gold-2); }
