@@ -40,14 +40,7 @@ const shift = (c) => {
           </button>
           <div class="ccard__cap">
             <b class="case__title">{c.title}</b>
-            {c.note && <p class="case__note">{c.note}</p>}
-            {c.nick && (<>
-              <span class="case__sp" aria-hidden="true"></span>
-              <div class="case__who">
-                {c.did && <span class="case__did">{c.did}</span>}
-                <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener" tabindex={i >= cases.length ? -1 : undefined}>{c.nick}</a>
-              </div>
-            </>)}
+            {c.nick && <a class="case__nick" href={`https://t.me/${c.nick.replace(/^@/, '')}`} target="_blank" rel="noopener" tabindex={i >= cases.length ? -1 : undefined}>{c.nick}</a>}
           </div>
         </li>
       ))}
