@@ -125,11 +125,7 @@
     "name": "Артем Саркисян",
     "did": "Собрали сильное портфолио и резюме, откликались много, подготовились к собеседованиям и тестовому",
     "avatar": "students/sarkisian-avatar.jpg",
-    "portfolio": "students/sarkisian-portfolio.jpg",
-    "logo": {
-      "file": "x5.png",
-      "ratio": 1.49
-    }
+    "portfolio": "students/sarkisian-portfolio.jpg"
   },
   {
     "title": "Оффер в банк на 250 000 ₽",
@@ -276,11 +272,7 @@
     "portfolioPos": "center top",
     "name": "Никита Мильчуков",
     "offerW": 340,
-    "offerUp": 150,
-    "logo": {
-      "file": "alfa-bank.png",
-      "ratio": 0.65
-    }
+    "offerUp": 150
   },
   {
     "title": "Оклад 200 000 ₽ на удаленке",
