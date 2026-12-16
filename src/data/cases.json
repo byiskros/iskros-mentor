@@ -265,7 +265,9 @@
     "avatar": "students/milchukov-avatar.jpg",
     "portfolio": "students/milchukov-portfolio.jpg",
     "portfolioPos": "center top",
-    "name": "Никита Мильчуков"
+    "name": "Никита Мильчуков",
+    "offerW": 340,
+    "offerUp": 150
   },
   {
     "title": "Оклад 200 000 ₽ на удаленке",
