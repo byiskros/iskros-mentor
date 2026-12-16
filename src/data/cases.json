@@ -19,7 +19,9 @@
     "name": "Владимир Мосолов",
     "avatar": "students/vladimir-avatar.jpg",
     "portfolio": "students/vladimir-portfolio.jpg",
-    "portfolioPos": "center 75%"
+    "portfolioPos": "center 75%",
+    "offerW": 230,
+    "offerUp": 230
   },
   {
     "title": "Оффер в банк на 300к+",
@@ -102,8 +104,8 @@
     "avatar": "students/artem-avatar.jpg",
     "portfolio": "students/artem-portfolio.jpg",
     "portfolioPos": "center 75%",
-    "offerW": 330,
-    "offerUp": 180
+    "offerW": 320,
+    "offerUp": 215
   },
   {
     "title": "Оффер в X5 Retail Group",
