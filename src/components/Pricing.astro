@@ -48,7 +48,7 @@ const starLayers = [stars(160, 'rgba(250,249,245,.35)'), stars(40, 'rgba(250,249
         {pricing.perks.map((p) => (
           <li>
             <span class="pro__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-            <span><b>{p.title}</b><br />{p.text}</span>
+            <span><b>{p.title}</b>{p.text && <><br />{p.text}</>}</span>
           </li>
         ))}
       </ul>
