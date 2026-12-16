@@ -101,7 +101,9 @@
     "name": "Артем Череменский",
     "avatar": "students/artem-avatar.jpg",
     "portfolio": "students/artem-portfolio.jpg",
-    "portfolioPos": "center 75%"
+    "portfolioPos": "center 75%",
+    "offerW": 330,
+    "offerUp": 180
   },
   {
     "title": "Оффер в X5 Retail Group",

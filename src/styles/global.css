@@ -571,5 +571,6 @@ a { color: var(--text); }
 .story:not(:has(.story__port)) .story__offer { margin-top: 0; }
 /* Большие кейсы: горизонтальная лента со стрелками */
 .stories.ccar { display: flex; grid-template-columns: none; margin-bottom: 40px; }
-.ccar .story { flex: 0 0 560px; scroll-snap-align: start; }
+.ccar .story { flex: 0 0 470px; scroll-snap-align: start; }
+@media (min-width: 561px) { .ccar .story__offer { width: var(--ow, 250px); max-height: 320px; margin-top: var(--oup, -140px); } }
 @media (max-width: 640px) { .ccar .story { flex-basis: 88%; } }
