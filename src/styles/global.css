@@ -569,7 +569,13 @@ a { color: var(--text); }
 .rcard__cover { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .story__ava--txt { display: grid; place-items: center; flex: none; background: var(--gold); color: #1f1e1d; font-weight: 600; font-size: 16px; }
 .story:not(:has(.story__port)) .story__offer { margin-top: 0; }
-/* Большие кейсы: сетка 2×2 */
-@media (min-width: 561px) { .stories .story__offer { width: var(--ow, 250px); max-height: 280px; margin-top: var(--oup, -140px); } }
+/* Большие кейсы: горизонтальная лента со стрелками */
+.stories.ccar { display: flex; grid-template-columns: none; margin-bottom: 40px; }
+.ccar .story { flex: 0 0 450px; scroll-snap-align: start; }
+@media (min-width: 561px) { .ccar .story__offer { width: var(--ow, 250px); max-height: 280px; margin-top: var(--oup, -140px); } }
+@media (max-width: 640px) { .ccar .story { flex-basis: 88%; } }
 .story__title:has(.story__logo) { display: flex; align-items: center; gap: 10px; }
 .story__logo { flex: none; display: block; height: 22px; background: var(--gold-2); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+/* Плашка «Портфолио» поверх скрина */
+.story__chip { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1; color: #f3efe6; background: rgba(24, 23, 21, .55); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+.story__chip svg { color: var(--gold-2); }
