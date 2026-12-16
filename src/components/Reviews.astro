@@ -22,7 +22,7 @@ import CarouselScript from './CarouselScript.astro';
             allow="autoplay; fullscreen; picture-in-picture; encrypted-media;" allowfullscreen></iframe>
           <button type="button" class="rcard__cover" data-embed={r.embed} aria-label={`Смотреть отзыв: ${r.name}`}></button>
         </div>
-        <figcaption><span class="rcard__name">{r.name}</span>{r.nick && <span class="rcard__nick">{r.nick}</span>}</figcaption>
+        <figcaption><span class="rcard__name">{r.name}</span><span class="rcard__nick">{r.nick || "Ник скрыт по просьбе"}</span></figcaption>
       </figure>
     ))}
   </div>
