@@ -571,3 +571,5 @@ a { color: var(--text); }
 .story:not(:has(.story__port)) .story__offer { margin-top: 0; }
 /* Большие кейсы: сетка 2×2 */
 @media (min-width: 561px) { .stories .story__offer { width: var(--ow, 250px); max-height: 280px; margin-top: var(--oup, -140px); } }
+.story__title:has(.story__logo) { display: flex; align-items: center; gap: 10px; }
+.story__logo { flex: none; display: block; height: 22px; background: var(--gold-2); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
