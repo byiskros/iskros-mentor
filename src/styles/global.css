@@ -569,3 +569,9 @@ a { color: var(--text); }
 .rcard__cover { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .story__ava--txt { display: grid; place-items: center; flex: none; background: var(--gold); color: #1f1e1d; font-weight: 600; font-size: 16px; }
 .story:not(:has(.story__port)) .story__offer { margin-top: 0; }
+/* Большие кейсы: три в ряд на десктопе */
+@media (min-width: 1000px) {
+  .stories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story__offer { width: 170px; max-height: 210px; margin: -90px 0 10px 16px; }
+  .story__title { font-size: 18px; }
+}
