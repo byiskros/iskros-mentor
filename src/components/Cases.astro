@@ -51,7 +51,7 @@ const shift = (c) => {
           <div class="story__body">
             <b class="story__title">{c.title}</b>
             {c.quote && (
-              <button type="button" class="story__quote" data-src={`${base}${c.image}`} aria-label={`Открыть отзыв: ${c.title}`}>
+              <button type="button" class="story__quote" data-src={`${base}${c.review ?? c.image}`} aria-label={`Открыть отзыв: ${c.title}`}>
                 <span class="story__qtext">«{c.quote}»</span>
                 <span class="story__qmore">Смотреть отзыв</span>
               </button>
