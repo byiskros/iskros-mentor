@@ -592,3 +592,7 @@ a { color: var(--text); }
 .pfs.ccar { display: flex; gap: 16px; margin-top: 0; }
 .ccar .pf { flex: 0 0 380px; min-width: 0; scroll-snap-align: start; }
 @media (max-width: 640px) { .ccar .pf { flex-basis: 85%; } }
+/* Кейс без портфолио: серый фон с логотипом компании */
+.story__ph { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #2f2e2b; border-bottom: 1px solid var(--border); }
+.ccar .story__ph { aspect-ratio: 2.2 / 1; }
+.story__ph i { display: block; height: 44px; max-width: 40%; background: var(--muted); opacity: .8; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }

@@ -48,6 +48,9 @@ const shift = (c) => {
               <span class="story__chip">Портфолио</span>
             </button>
           )}
+          {!c.portfolio && c.logo && (
+            <div class="story__ph" aria-hidden="true"><i style={`--src:url(${base}logos/${c.logo.file});aspect-ratio:${c.logo.ratio}`}></i></div>
+          )}
           <div class="story__body">
             <b class="story__title">{c.title}</b>
             {c.quote && (
