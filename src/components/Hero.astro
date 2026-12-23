@@ -52,13 +52,15 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/'); // путь к publi
     </ul>
   </div>
   <div class="hero__strip">
-    <div class="hero__logos" style={`--n:${site.logos.length}`}>
-      {site.logos.map((l) => (
-        <div class="logo-cell">
+    <div class="hero__logos">
+     <div class="hero__logos-track">
+      {[...site.logos, ...site.logos].map((l, i) => (
+        <div class="logo-cell" aria-hidden={i >= site.logos.length ? 'true' : undefined}>
           <span class="logo-mark" role="img" aria-label={l.name}
             style={`--src:url(${base}logos/${l.file});height:${l.h}px;aspect-ratio:${l.ratio}`} />
         </div>
       ))}
+     </div>
     </div>
   </div>
   <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label={hero.video}>

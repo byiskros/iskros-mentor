@@ -215,6 +215,12 @@
       "file": "kontur.png",
       "ratio": 3.7,
       "h": 24
+    },
+    {
+      "name": "МегаФон",
+      "file": "megafon.png",
+      "ratio": 5.61,
+      "h": 24
     }
   ],
   "login": {

@@ -596,3 +596,14 @@ a { color: var(--text); }
 .story__ph { display: grid; place-items: center; aspect-ratio: 16 / 9; background: #2f2e2b; border-bottom: 1px solid var(--border); }
 .ccar .story__ph { aspect-ratio: 2.2 / 1; }
 .story__ph i { display: block; height: 44px; max-width: 40%; background: var(--muted); opacity: .8; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+/* Лента логотипов компаний: бесконечная прокрутка */
+.hero__logos { display: block; position: relative; overflow: hidden; max-width: none; margin: 0; border-left: 0; }
+.hero__logos::before, .hero__logos::after { content: ''; position: absolute; z-index: 2; top: 0; bottom: 0; width: 10%; pointer-events: none; }
+.hero__logos::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.hero__logos::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+.hero__logos-track { display: flex; width: max-content; animation: logos 45s linear infinite; }
+.hero__logos:hover .hero__logos-track { animation-play-state: paused; }
+.hero__logos .logo-cell { flex: 0 0 168px; border-left: 1px solid var(--d-line); border-right: 0; border-bottom: 0; }
+@keyframes logos { to { transform: translateX(-50%); } }
+@media (max-width: 960px) { .hero__logos .logo-cell { flex-basis: 128px; height: 88px; } }
+@media (prefers-reduced-motion: reduce) { .hero__logos-track { animation: none; } }
