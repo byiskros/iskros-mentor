@@ -209,6 +209,12 @@
       "file": "gosuslugi.png",
       "ratio": 2.09,
       "h": 30
+    },
+    {
+      "name": "Контур",
+      "file": "kontur.png",
+      "ratio": 3.7,
+      "h": 24
     }
   ],
   "login": {
