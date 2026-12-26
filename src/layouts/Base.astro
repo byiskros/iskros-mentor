@@ -1,6 +1,15 @@
 ---
 import Sparkle from '../components/Sparkle.astro';
+import '@fontsource/geologica/400.css';
+import '@fontsource/geologica/500.css';
+import '@fontsource/geologica/600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
 import '../styles/global.css';
+import site from '../data/site.json';
+const metrika = (site as any).metrika || '';
 interface Props { title: string; description?: string }
 const { title, description } = Astro.props;
 ---
@@ -11,8 +20,23 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Шрифты лежат на самом сайте (без Google Fonts – он медленно грузится в России) -->
+    <script is:inline>
+      // Метки трафика (utm_*) запоминаем при первом заходе, чтобы передать их с заявкой с любой страницы.
+      try {
+        const q = new URLSearchParams(location.search), u = {};
+        ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (q.get(k)) u[k] = q.get(k); });
+        if (Object.keys(u).length) localStorage.setItem('utm', JSON.stringify({ ...u, at: Date.now() }));
+        if (!localStorage.getItem('ref') && document.referrer && !document.referrer.includes(location.host)) localStorage.setItem('ref', document.referrer);
+      } catch (e) {}
+    </script>
+    {metrika && (
+      <script is:inline define:vars={{ metrika }}>
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+        ym(Number(metrika), 'init', { webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true });
+        window.__ym = Number(metrika);
+      </script>
+    )}
   </head>
   <body>
     <div class="container"><slot /></div>

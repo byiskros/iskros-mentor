@@ -19,9 +19,10 @@ function doPost(e) {
 
   const sheet = SpreadsheetApp.getActive().getSheets()[0];
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['Дата', 'Имя', 'Контакт', 'Ситуация', 'Кнопка', 'Страница']);
+    sheet.appendRow(['Дата', 'Имя', 'Контакт', 'Ситуация', 'Кнопка', 'Страница', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'Откуда пришел']);
   }
-  sheet.appendRow([new Date(), p.name || '', p.contact || '', p.message || '', p.source || '', p.page || '']);
+  sheet.appendRow([new Date(), p.name || '', p.contact || '', p.message || '', p.source || '', p.page || '',
+    p.utm_source || '', p.utm_medium || '', p.utm_campaign || '', p.utm_content || '', p.referrer || '']);
 
   const text = [
     '🔥 Новая заявка на разбор',
@@ -30,6 +31,7 @@ function doPost(e) {
     'Контакт: ' + (p.contact || '–'),
     'Ситуация: ' + (p.message || '–'),
     'Кнопка: ' + (p.source || '–'),
+    'Источник: ' + ([p.utm_source, p.utm_campaign].filter(String).join(' / ') || '–'),
   ].join('\n');
   sendTelegram_(text);
 

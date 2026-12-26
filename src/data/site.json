@@ -256,6 +256,7 @@
       "poster": "images/feedback-poster.jpg"
     }
   },
+  "metrika": "",
   "lead": {
     "endpoint": "https://script.google.com/macros/s/AKfycbxAbPlTpHxnzSovHomV1cTqv5gHXtBR0syVXki2NR-P469X8gvglWAAyaJwT6OJwFU-/exec",
     "title": "Бесплатный разбор",

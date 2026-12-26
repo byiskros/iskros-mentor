@@ -63,6 +63,12 @@ const lead = site.lead;
     const data = new URLSearchParams(new FormData(form) as any);
     data.set('source', source); data.set('page', location.href);
     try {
+      const u = JSON.parse(localStorage.getItem('utm') || '{}');
+      for (const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) if (u[k]) data.set(k, u[k]);
+      const ref = localStorage.getItem('ref'); if (ref) data.set('referrer', ref);
+    } catch {}
+    try { const id = (window as any).__ym; if (id) (window as any).ym(id, 'reachGoal', 'lead'); } catch {}
+    try {
       // sendBeacon: отправка «выстрелил и забыл». Google отвечает редиректом, который в части сетей не грузится,
       // но заявка записывается уже на первом запросе – поэтому ответ не ждем.
       const sent = navigator.sendBeacon?.(endpoint, data);
