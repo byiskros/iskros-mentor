@@ -1,0 +1,21 @@
+---
+// Главная (по центру): фото, имя, специализация и короткий рассказ об опыте со ссылками
+import home from '../data/home.json';
+import site from '../data/site.json';
+import Header from './Header.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const paras = home.intro.map((p) => p.replaceAll('{base}', base));
+---
+<section class="hero hc">
+  <div class="hero__bar"><div class="hero__in"><Header /></div></div>
+  <div class="hero__in">
+    <div class="hc__in">
+      <img class="hc__photo" src={`${base}${site.hero.photoSrc}`} alt={home.caption.name} width="176" height="176" />
+      <h1 class="hc__name">{home.caption.name}</h1>
+      <p class="hc__role">{home.caption.role}</p>
+      <div class="hc__text">
+        {paras.map((p) => <p set:html={p} />)}
+      </div>
+    </div>
+  </div>
+</section>

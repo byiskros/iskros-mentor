@@ -1,11 +1,11 @@
 ---
 // Главная страница сайта (минималистичная версия). Блоки проектов и книг лежат в HomeProjects/HomeBooks – их можно вернуть строкой ниже.
 import Base from '../layouts/Base.astro';
-import HomeMinimal from '../components/HomeMinimal.astro';
+import HomeCenter from '../components/HomeCenter.astro';
 import Footer from '../components/Footer.astro';
 import home from '../data/home.json';
 ---
 <Base title={home.title} description="Продуктовый дизайнер, автор двух книг и ментор">
-  <HomeMinimal />
+  <HomeCenter />
   <Footer />
 </Base>
