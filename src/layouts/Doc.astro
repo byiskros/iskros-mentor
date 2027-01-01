@@ -1,0 +1,20 @@
+---
+// Страница документа (политика, оферта, юр. информация): шапка, текст из .md-файла, подвал
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={`${frontmatter.title} — Илья Сидоренко`}>
+  <section class="hero doc">
+    <div class="hero__bar"><div class="hero__in"><Header /></div></div>
+    <div class="hero__in">
+      <article class="doc__in">
+        <h1 class="doc__title">{frontmatter.title}</h1>
+        {frontmatter.subtitle && <p class="doc__sub">{frontmatter.subtitle}</p>}
+        <div class="doc__body"><slot /></div>
+      </article>
+    </div>
+  </section>
+  <Footer />
+</Base>

@@ -4,6 +4,7 @@
 // Адрес скрипта – site.json → lead.endpoint. Пока он пустой, кнопка ведет в Telegram.
 import site from '../data/site.json';
 const lead = site.lead;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <div class="lform" id="lead" hidden data-endpoint={lead.endpoint} data-fallback={lead.fallback}>
   <div class="lform__box" role="dialog" aria-modal="true" aria-labelledby="lead-title">
@@ -15,7 +16,7 @@ const lead = site.lead;
       <label class="lform__field"><span>Telegram или телефон</span><input name="contact" autocomplete="tel" placeholder="@ник или +7…" required /></label>
       <label class="lform__field"><span>Коротко о ситуации <em>(необязательно)</em></span><textarea name="message" rows="3" placeholder="Например: 2 года в веб-студии, хочу в продукт"></textarea></label>
       <input class="lform__hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="lform__consent"><input type="checkbox" name="consent" required /> <span>Согласен на <a href={lead.privacy} target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+      <label class="lform__consent"><input type="checkbox" name="consent" required /> <span>Согласен на <a href={lead.privacy.startsWith("http") ? lead.privacy : base + lead.privacy} target="_blank" rel="noopener">обработку персональных данных</a></span></label>
       <button type="submit" class="hbtn lform__submit">Отправить заявку</button>
       <p class="lform__status" role="status" aria-live="polite"></p>
     </form>

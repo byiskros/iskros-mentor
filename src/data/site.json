@@ -147,15 +147,15 @@
         "links": [
           {
             "label": "Юридическая информация",
-            "href": "https://iskros.com/info"
+            "path": "info/"
           },
           {
             "label": "Политика обработки данных",
-            "href": "https://iskros.com/privacy-policy"
+            "path": "privacy-policy/"
           },
           {
             "label": "Оферта",
-            "href": "https://iskros.com/oferta"
+            "path": "oferta/"
           }
         ]
       }
@@ -262,6 +262,6 @@
     "title": "Бесплатный разбор",
     "text": "Оставьте контакт – напишу в течение дня и договоримся о времени созвона",
     "fallback": "https://t.me/iskros",
-    "privacy": "https://iskros.com/privacy-policy"
+    "privacy": "privacy-policy/"
   }
 }
