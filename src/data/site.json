@@ -4,11 +4,11 @@
   "nav": [
     {
       "label": "Проекты",
-      "href": "https://iskros.com/"
+      "path": ""
     },
     {
       "label": "Менторство",
-      "path": ""
+      "path": "mentor/"
     },
     {
       "label": "PRO",
@@ -117,7 +117,7 @@
         "links": [
           {
             "label": "Менторство",
-            "path": ""
+            "path": "mentor/"
           },
           {
             "label": "База знаний PRO",
